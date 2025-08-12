@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
     ]);
 
     return MaterialApp(
-      title: 'Cloud Kitchen User',
+      title: 'Cloud Kitchen',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       home: SplashScreen(),

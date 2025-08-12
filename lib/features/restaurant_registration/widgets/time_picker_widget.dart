@@ -1,0 +1,50 @@
+import 'package:cloud_kitchen_app/widgets/textfeild.dart';
+import 'package:flutter/material.dart';
+
+class TimePickerWidget extends StatelessWidget {
+  final String lable;
+  final String? hint;
+  final bool? isRequired;
+  Function(TimeOfDay?)? onTimeSelected;
+  TimePickerWidget({
+    super.key,
+    required this.lable,
+    this.isRequired,
+    this.hint,
+    this.onTimeSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomFeild(
+      label: lable,
+      hint: hint ?? 'Select time',
+      onTap: () => showTimePicker(
+        context: context,
+        initialTime: TimeOfDay.now(),
+        builder: (context, child) {
+          return Theme(
+            data: Theme.of(context).copyWith(
+              timePickerTheme: const TimePickerThemeData(
+                backgroundColor: Colors.white,
+              ),
+            ),
+            child: child!,
+          );
+        },
+      ).then(
+        (value) {
+          if (value != null) {
+            onTimeSelected?.call(value);
+          }
+        },
+      ),
+      readOnly: true,
+      isRequired: isRequired,
+      suffixIcon: Icon(
+        Icons.access_time,
+        color: Color(0xFFA4A7AE),
+      ),
+    );
+  }
+}

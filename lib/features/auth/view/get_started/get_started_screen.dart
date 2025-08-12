@@ -1,5 +1,7 @@
 import 'dart:developer';
 import 'dart:ui';
+import 'package:cloud_kitchen_app/features/restaurant_registration/restaurant_registration_screen.dart';
+import 'package:cloud_kitchen_app/widgets/textfeild.dart';
 import 'package:cloud_kitchen_app/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -34,7 +36,7 @@ class _GetstartedScreenState extends State<GetstartedScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 70, bottom: 40),
-                  child: Container(
+                  child: SizedBox(
                       width: 183,
                       height: 80,
                       // alignment: Alignment.center,
@@ -54,29 +56,38 @@ class _GetstartedScreenState extends State<GetstartedScreen> {
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: Form(
-                    key: _formKey,
-                    autovalidateMode: _autoValidate
-                        ? AutovalidateMode.onUserInteraction
-                        : AutovalidateMode.disabled,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildTextField('First name', firstNameController,
-                            isRequired: true),
-                        const SizedBox(height: 10),
-                        _buildTextField('Last name', lastNameController,
-                            isRequired: false),
-                        const SizedBox(height: 10),
-                        _buildTextField('Email', emailController,
-                            isRequired: false),
+                Form(
+                  key: _formKey,
+                  autovalidateMode: _autoValidate
+                      ? AutovalidateMode.onUserInteraction
+                      : AutovalidateMode.disabled,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomFeild(
+                        label: "First name",
+                        hint: "Enter first name",
+                        controller: firstNameController,
+                        isRequired: true,
+                      ),
+                      const SizedBox(height: 15),
+                      CustomFeild(
+                        label: "Last name",
+                        hint: "Enter last name",
+                        controller: lastNameController,
+                        isRequired: true,
+                      ),
+                      const SizedBox(height: 15),
+                      CustomFeild(
+                        label: "Email",
+                        hint: "Enter mail id",
+                        controller: emailController,
+                        isRequired: true,
+                      ),
 
-                        const SizedBox(height: 30),
-                        _buildSubmitButton(context), // Pass the context here
-                      ],
-                    ),
+                      const SizedBox(height: 30),
+                      _buildSubmitButton(context), // Pass the context here
+                    ],
                   ),
                 ),
               ],
@@ -87,87 +98,23 @@ class _GetstartedScreenState extends State<GetstartedScreen> {
     );
   }
 
-  Widget _buildTextField(String label, TextEditingController control,
-      {bool isNumeric = false, bool isRequired = false}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          isRequired ? ' $label*' : ' $label',
-          style: TextStyle(
-              fontSize: 16,
-              color: AppColors.textGrey,
-              fontWeight: FontWeight.w500),
-        ),
-        const SizedBox(height: 5),
-        TextFormField(
-          controller: control,
-          keyboardType: isNumeric ? TextInputType.number : TextInputType.text,
-          cursorColor: Colors.black,
-          validator: (value) {
-            if (isRequired && (value == null || value.isEmpty)) {
-              return '$label is Required';
-            }
-            return null;
-          },
-          onChanged: (val) {
-            setState(() {
-              control.text = val;
-
-              if (!_autoValidate) {
-                setState(() {
-                  _autoValidate = true;
-                });
-              }
-              _formKey.currentState?.validate();
-            });
-          },
-          decoration: InputDecoration(
-            hintText: label == 'Email'
-                ? 'Enter mail id'
-                : 'Enter ${label.toLowerCase()}',
-            hintStyle: const TextStyle(
-                color: Color(0xFF667085), fontWeight: FontWeight.w400),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide:
-                  const BorderSide(color: Color(0xFFD0D5DD), width: 1.0),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderSide:
-                  const BorderSide(color: Color(0xFFD0D5DD), width: 1.0),
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderSide:
-                  const BorderSide(color: Color(0xFFD0D5DD), width: 1.0),
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide:
-                  const BorderSide(color: Color(0xFFD0D5DD), width: 1.0),
-            ),
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-            fillColor: Colors.white,
-            filled: true,
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildSubmitButton(BuildContext context) {
     // Accept context here
     return Container(
       width: double.infinity,
       height: 50,
-      margin: const EdgeInsets.only(bottom: 30),
+      margin: const EdgeInsets.only(left: 17, right: 17, bottom: 30),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         child: ElevatedButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => RestaurantRegistrationScreen(),
+              ),
+            );
+          },
           style: ElevatedButton.styleFrom(
             backgroundColor: firstNameController.text.isNotEmpty
                 ? AppColors.primaryBlue
