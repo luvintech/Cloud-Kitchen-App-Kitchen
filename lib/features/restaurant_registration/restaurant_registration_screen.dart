@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:cloud_kitchen_app/features/bottom_nav.dart';
+import 'package:cloud_kitchen_app/features/bottom_sheets/thanks_for_registering_bottomsheet.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/food_preference_radios.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/image_upload_widget.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/time_picker_widget.dart';
@@ -6,9 +10,20 @@ import 'package:cloud_kitchen_app/widgets/textfeild.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-class RestaurantRegistrationScreen extends StatelessWidget {
+class RestaurantRegistrationScreen extends StatefulWidget {
   const RestaurantRegistrationScreen({super.key});
 
+  @override
+  State<RestaurantRegistrationScreen> createState() =>
+      _RestaurantRegistrationScreenState();
+}
+
+class _RestaurantRegistrationScreenState
+    extends State<RestaurantRegistrationScreen> {
+  TimeOfDay? avgTime;
+  TimeOfDay? openTime;
+  TimeOfDay? closeTime;
+  File? image;
   @override
   Widget build(BuildContext context) {
     return ScreenWrapper(
@@ -46,7 +61,7 @@ class RestaurantRegistrationScreen extends StatelessWidget {
                   isRequired: true,
                 ),
                 const SizedBox(height: 15),
-                foodPreferenceRadios(),
+                FoodPreferenceRadios(),
                 const SizedBox(height: 20),
                 CustomFeild(
                   label: "Restaurant Number",
@@ -54,30 +69,65 @@ class RestaurantRegistrationScreen extends StatelessWidget {
                   isRequired: true,
                 ),
                 const SizedBox(height: 15),
-                imageUploadWidget(),
+                ImageUploadWidget(
+                  label: 'Upload Restaurant Photo*',
+                  image: image,
+                  onImageSelected: (image) {
+                    setState(() {
+                      this.image = image;
+                    });
+                  },
+                ),
                 const SizedBox(height: 20),
                 TimePickerWidget(
                   lable: "Average Time Take Deliver The Food",
+                  hint: avgTime != null
+                      ? "${avgTime!.hour}:${avgTime!.minute}"
+                      : null,
                   isRequired: true,
+                  onTimeSelected: (time) {
+                    setState(() {
+                      avgTime = time;
+                    });
+                  },
                 ),
                 const SizedBox(height: 15),
                 TimePickerWidget(
                   lable: "Restaurant Open Time",
+                  hint: openTime != null
+                      ? "${openTime!.hour}:${openTime!.minute}"
+                      : null,
                   isRequired: true,
+                  onTimeSelected: (time) {
+                    setState(() {
+                      openTime = time;
+                    });
+                  },
                 ),
                 const SizedBox(height: 15),
                 TimePickerWidget(
                   lable: "Restaurant Close Time",
+                  hint: closeTime != null
+                      ? "${closeTime!.hour}:${closeTime!.minute}"
+                      : null,
                   isRequired: true,
+                  onTimeSelected: (time) {
+                    setState(() {
+                      closeTime = time;
+                    });
+                  },
                 ),
                 const SizedBox(height: 15),
                 CustomFeild(
-                  label: "Fitch Your Latitude and Longitude",
+                  label: "Fetch Your Latitude and Longitude",
                   isRequired: true,
                   readOnly: true,
-                  hint: "Tap here to fitch your Latitude & Longitude",
-                  suffixIcon: Image.asset(
-                    'assets/fullscreen_exit.png',
+                  hint: "Tap here to fetch your Latitude & Longitude",
+                  suffixIcon: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: SvgPicture.asset(
+                      "assets/fullscreen_exit.svg",
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -92,7 +142,7 @@ class RestaurantRegistrationScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 10),
                 CustomFeild(
                   label: "Pin code",
                   hint: "Enter pin code",
@@ -134,12 +184,18 @@ class RestaurantRegistrationScreen extends StatelessWidget {
                     duration: const Duration(milliseconds: 200),
                     child: ElevatedButton(
                       onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                RestaurantRegistrationScreen(),
-                          ),
+                        ThanksForRegisteringBottomsheet().show(context);
+                        Future.delayed(
+                          const Duration(seconds: 2),
+                          () {
+                            Navigator.pop(context);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => BottomNav(),
+                              ),
+                            );
+                          },
                         );
                       },
                       style: ElevatedButton.styleFrom(

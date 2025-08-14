@@ -1,11 +1,8 @@
 import 'dart:ui';
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
 import 'package:cloud_kitchen_app/widgets/screen_wrapper.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
-import 'widgets/profile_premium_bottomsheet.dart';
 
 class ProfileScreen extends StatefulWidget {
   @override
@@ -49,7 +46,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           body: SingleChildScrollView(
               physics: BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              padding: const EdgeInsets.symmetric(horizontal: 17),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -61,8 +58,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           vertical: 16, horizontal: 12),
                       margin:
                           const EdgeInsets.only(left: 0, right: 0, bottom: 20),
-                      width: MediaQuery.of(context).size.width * 0.9,
-                      height: 86,
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.9),
                         borderRadius: BorderRadius.circular(10),
@@ -131,7 +126,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     Container(
                       padding: const EdgeInsets.all(16),
-                      width: MediaQuery.of(context).size.width * 0.9,
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
@@ -140,36 +134,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildSettingImageOption(
-                            'Premium',
-                            'assets/star.svg',
-                            onTap: () {
-                              showModalBottomSheet(
-                                context: context,
-                                isScrollControlled: true,
-                                backgroundColor: Colors.transparent,
-                                builder: (context) => Stack(
-                                  children: [
-                                    InkWell(
-                                      onTap: () {
-                                        Navigator.pop(context);
-                                      },
-                                      child: BackdropFilter(
-                                        filter: ImageFilter.blur(
-                                            sigmaX: 8, sigmaY: 8),
-                                        child: Container(),
-                                      ),
-                                    ),
-                                    Align(
-                                      alignment: Alignment.bottomCenter,
-                                      child: ProfilePremiumBottomSheet(),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                          _buildDivider(),
                           _buildSettingImageOption(
                             'About Us',
                             'assets/lock.svg',

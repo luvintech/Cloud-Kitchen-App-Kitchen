@@ -1,8 +1,7 @@
-import 'dart:developer';
 import 'dart:ui';
 import 'package:cloud_kitchen_app/features/restaurant_registration/restaurant_registration_screen.dart';
+import 'package:cloud_kitchen_app/widgets/screen_wrapper.dart';
 import 'package:cloud_kitchen_app/widgets/textfeild.dart';
-import 'package:cloud_kitchen_app/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -75,7 +74,6 @@ class _GetstartedScreenState extends State<GetstartedScreen> {
                         label: "Last name",
                         hint: "Enter last name",
                         controller: lastNameController,
-                        isRequired: true,
                       ),
                       const SizedBox(height: 15),
                       CustomFeild(

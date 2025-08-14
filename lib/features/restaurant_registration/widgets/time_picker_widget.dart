@@ -5,8 +5,8 @@ class TimePickerWidget extends StatelessWidget {
   final String lable;
   final String? hint;
   final bool? isRequired;
-  Function(TimeOfDay?)? onTimeSelected;
-  TimePickerWidget({
+  final Function(TimeOfDay?)? onTimeSelected;
+  const TimePickerWidget({
     super.key,
     required this.lable,
     this.isRequired,

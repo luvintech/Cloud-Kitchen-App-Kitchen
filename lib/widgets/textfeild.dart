@@ -11,6 +11,7 @@ class CustomFeild extends StatelessWidget {
   final void Function(String)? onChanged;
   final void Function()? onTap;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final int? maxLines;
   final int? maxLength;
 
@@ -27,6 +28,7 @@ class CustomFeild extends StatelessWidget {
     this.onTap,
     this.maxLines = 1,
     this.maxLength,
+    this.prefixIcon,
   });
 
   @override
@@ -68,6 +70,7 @@ class CustomFeild extends StatelessWidget {
                     required int? maxLength}) =>
                 null,
             decoration: InputDecoration(
+              prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,
               hintText: hint,
               hintStyle: const TextStyle(
