@@ -28,9 +28,11 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  cloud_firestore: ^6.0.0
   cupertino_icons: ^1.0.8
   dotted_border: ^2.1.0
   easy_radio: ^0.0.3
+  firebase_core: ^4.0.0
   flutter:
     sdk: flutter
   flutter_svg: ^2.2.0
