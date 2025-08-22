@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "951739418201",
+    "project_id": "takeaway-kart",
+    "storage_bucket": "takeaway-kart.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:951739418201:android:d146454d6b2dca9d311348",
+        "android_client_info": {
+          "package_name": "com.example.cloud_kitchen_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWaEe7tgTc-0BMV1y_CTZLeLY_YVXlWBw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:951739418201:android:0b06ae7baadb4894311348",
+        "android_client_info": {
+          "package_name": "wedodigitalmarketing.in.takeawykart"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWaEe7tgTc-0BMV1y_CTZLeLY_YVXlWBw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
