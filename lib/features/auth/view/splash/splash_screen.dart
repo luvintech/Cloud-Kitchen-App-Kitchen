@@ -1,3 +1,4 @@
+import 'package:cloud_kitchen_app/gates/auth_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -5,7 +6,8 @@ import '../../../../widgets/screen_wrapper.dart';
 import '../onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  final bool showOnboarding;
+  const SplashScreen({super.key, required this.showOnboarding});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -68,7 +70,7 @@ class _SplashScreenState extends State<SplashScreen>
         context,
         PageRouteBuilder(
           pageBuilder: (context, animation, secondaryAnimation) =>
-              const OnboardingScreen(),
+              widget.showOnboarding ? const OnboardingScreen() : AuthGate(),
           transitionDuration: const Duration(milliseconds: 500),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             const begin = Offset(1.0, 0.0);

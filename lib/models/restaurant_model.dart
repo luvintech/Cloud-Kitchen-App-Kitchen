@@ -38,4 +38,27 @@ class RestaurantModel {
     required this.createdOn,
     required this.lastUpdatedOn,
   });
+
+  Map<String, dynamic> toMap() {
+    final map = {
+      'docId': docId,
+      'restaurantID': restaurantID,
+      'restaurantName': restaurantName,
+      'foodPreference': foodPreference.name,
+      'restaurantNumber': restaurantNumber,
+      'restaurantPhotoRef': restaurantPhotoRef,
+      'restaurantPhotoURL': restaurantPhotoURL,
+      'averageDeliveryTime': averageDeliveryTime,
+      'restaurantOpenTime': restaurantOpenTime,
+      'restaurantCloseTime': restaurantCloseTime,
+      'reataurantLatLng': reataurantLatLng,
+      'pincode': pincode,
+      'gmapUrl': gmapUrl,
+      'reataurantPolicy': reataurantPolicy,
+      'createdOn': createdOn,
+      'lastUpdatedOn': lastUpdatedOn,
+    };
+
+    return map;
+  }
 }

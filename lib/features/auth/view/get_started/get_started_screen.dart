@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:cloud_kitchen_app/features/restaurant_registration/restaurant_registration_screen.dart';
+import 'package:cloud_kitchen_app/services/auth_service.dart';
 import 'package:cloud_kitchen_app/widgets/screen_wrapper.dart';
 import 'package:cloud_kitchen_app/widgets/textfeild.dart';
 import 'package:flutter/material.dart';
@@ -106,12 +106,13 @@ class _GetstartedScreenState extends State<GetstartedScreen> {
         duration: const Duration(milliseconds: 200),
         child: ElevatedButton(
           onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => RestaurantRegistrationScreen(),
-              ),
-            );
+            AuthService().signOut();
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(
+            //     builder: (context) => RestaurantRegistrationScreen(),
+            //   ),
+            // );
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: firstNameController.text.isNotEmpty

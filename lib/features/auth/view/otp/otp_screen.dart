@@ -1,10 +1,9 @@
-
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
+import 'package:cloud_kitchen_app/controllers/auth_controller.dart';
 import 'package:cloud_kitchen_app/widgets/screen_wrapper.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'dart:async';
-
-import '../get_started/get_started_screen.dart';
 
 class OtpScreen extends StatefulWidget {
   const OtpScreen({super.key});
@@ -18,11 +17,7 @@ class _OtpScreenState extends State<OtpScreen> {
   int _timerSeconds = 30;
   Timer? _timer;
 
-  final List<TextEditingController> _controllers = List.generate(
-    4,
-    (index) => TextEditingController(),
-  );
-  final List<FocusNode> _focusNodes = List.generate(4, (index) => FocusNode());
+  final List<FocusNode> _focusNodes = List.generate(6, (index) => FocusNode());
 
   @override
   void initState() {
@@ -52,14 +47,15 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   void _resendOtp() {
-    _startTimer();
+    final bool sent =
+        Provider.of<AuthController>(context, listen: false).resendOtp(context);
+    if (sent) {
+      _startTimer();
+    }
   }
 
   @override
   void dispose() {
-    for (var controller in _controllers) {
-      controller.dispose();
-    }
     for (var focusNode in _focusNodes) {
       focusNode.dispose();
     }
@@ -67,66 +63,72 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   Widget _otpField(int index) {
-    bool isFilled = _controllers[index].text.isNotEmpty;
-    return Container(
-      width: 50,
-      height: 50,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
-      child: TextField(
-        cursorColor: AppColors.primaryBlue,
-        cursorHeight: 24,
-        controller: _controllers[index],
-        focusNode: _focusNodes[index],
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: AppColors.primaryBlue,
-          fontWeight: FontWeight.w600,
-          fontSize: 28,
-        ),
-        keyboardType: TextInputType.number,
-        textAlignVertical: TextAlignVertical.center,
-        maxLength: 1,
-        onChanged: (value) {
-          if (value.length > 1) {
-            for (int i = 0; i < _controllers.length; i++) {
-              _controllers[i].text = i < value.length ? value[i] : '';
-            }
-            int lastFilled = value.length < _controllers.length
-                ? value.length
-                : _controllers.length - 1;
-            FocusScope.of(context).requestFocus(_focusNodes[lastFilled]);
-          } else if (value.isEmpty && index > 0) {
-            FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
-          } else if (value.isNotEmpty && index < _controllers.length - 1) {
-            FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
-          }
+    return Consumer<AuthController>(
+      builder: (context, value, child) {
+        bool isFilled = value.otpControllers[index].text.isNotEmpty;
+        return Container(
+          width: 50,
+          height: 50,
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
+          child: TextField(
+            cursorColor: AppColors.primaryBlue,
+            cursorHeight: 24,
+            controller: value.otpControllers[index],
+            focusNode: _focusNodes[index],
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.primaryBlue,
+              fontWeight: FontWeight.w600,
+              fontSize: 28,
+            ),
+            keyboardType: TextInputType.number,
+            textAlignVertical: TextAlignVertical.center,
+            maxLength: 1,
+            onChanged: (values) {
+              if (values.length > 1) {
+                for (int i = 0; i < value.otpControllers.length; i++) {
+                  value.otpControllers[i].text =
+                      i < values.length ? values[i] : '';
+                }
+                int lastFilled = values.length < value.otpControllers.length
+                    ? values.length
+                    : value.otpControllers.length - 1;
+                FocusScope.of(context).requestFocus(_focusNodes[lastFilled]);
+              } else if (values.isEmpty && index > 0) {
+                FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
+              } else if (values.isNotEmpty &&
+                  index < value.otpControllers.length - 1) {
+                FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
+              }
 
-          bool allFilled = _controllers.every(
-            (controller) => controller.text.isNotEmpty,
-          );
-          setState(() {
-            _hasOtp = allFilled;
-          });
-        },
-        decoration: InputDecoration(
-          contentPadding: EdgeInsets.zero,
-          counterText: "",
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(4),
-            borderSide: BorderSide(color: AppColors.primaryBlue),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(4),
-            borderSide: BorderSide(
-              color: isFilled ? AppColors.primaryBlue : Colors.black,
+              bool allFilled = value.otpControllers.every(
+                (controller) => controller.text.isNotEmpty,
+              );
+              setState(() {
+                _hasOtp = allFilled;
+              });
+            },
+            decoration: InputDecoration(
+              contentPadding: EdgeInsets.zero,
+              counterText: "",
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4),
+                borderSide: BorderSide(color: AppColors.primaryBlue),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4),
+                borderSide: BorderSide(
+                  color: isFilled ? AppColors.primaryBlue : Colors.black,
+                ),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4),
+                borderSide: const BorderSide(color: Colors.black),
+              ),
             ),
           ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(4),
-            borderSide: const BorderSide(color: Colors.black),
-          ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -186,7 +188,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 const SizedBox(height: 30),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: List.generate(4, (index) => _otpField(index)),
+                  children: List.generate(6, (index) => _otpField(index)),
                 ),
                 const SizedBox(height: 17),
                 Row(
@@ -213,7 +215,9 @@ class _OtpScreenState extends State<OtpScreen> {
                         "Resend OTP",
                         style: TextStyle(
                           fontSize: 15,
-                          color:_timerSeconds!=0?AppColors.grayText: AppColors.primaryBlue,
+                          color: _timerSeconds != 0
+                              ? AppColors.grayText
+                              : AppColors.primaryBlue,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -235,10 +239,10 @@ class _OtpScreenState extends State<OtpScreen> {
             duration: const Duration(milliseconds: 200),
             child: ElevatedButton(
               onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const GetstartedScreen()));
+                if (_hasOtp) {
+                  Provider.of<AuthController>(context, listen: false)
+                      .verifyOtp(context);
+                }
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor:

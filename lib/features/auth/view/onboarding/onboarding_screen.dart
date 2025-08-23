@@ -1,9 +1,10 @@
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
-import 'package:cloud_kitchen_app/features/auth/view/login/login_screen.dart';
+import 'package:cloud_kitchen_app/gates/auth_gate.dart';
 import 'package:cloud_kitchen_app/widgets/screen_wrapper.dart';
 import 'package:cloud_kitchen_app/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({Key? key}) : super(key: key);
@@ -203,10 +204,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         curve: Curves.easeInOutCubic,
       );
     } else {
-      _fadeController.reverse().then((_) {
+      _fadeController.reverse().then((_) async {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('onboarding_done', true);
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => LoginScreen()),
+          MaterialPageRoute(builder: (context) => AuthGate()),
         );
       });
     }

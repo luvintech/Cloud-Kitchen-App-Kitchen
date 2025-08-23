@@ -1,0 +1,26 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_kitchen_app/features/bottom_nav.dart';
+import 'package:cloud_kitchen_app/features/restaurant_registration/restaurant_registration_screen.dart';
+import 'package:cloud_kitchen_app/services/auth_service.dart';
+import 'package:flutter/material.dart';
+
+class NewRestaurantGate extends StatelessWidget {
+  const NewRestaurantGate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<DocumentSnapshot>(
+      stream: FirebaseFirestore.instance
+          .collection("restaurants")
+          .doc(AuthService().getcurrentuser().uid)
+          .snapshots(),
+      builder: (context, snapshot) {
+        if (snapshot.hasData && snapshot.data!.exists) {
+          return BottomNav();
+        } else {
+          return RestaurantRegistrationScreen();
+        }
+      },
+    );
+  }
+}
