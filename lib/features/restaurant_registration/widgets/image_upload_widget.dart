@@ -6,27 +6,27 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 
-class ImageUploadWidget extends StatefulWidget {
+class ImageUploadWidget extends StatelessWidget {
   final String label;
   final File? image;
+  final String? imageUrl;
   final Function(File?)? onImageSelected;
-  const ImageUploadWidget(
-      {super.key, this.image, this.onImageSelected, required this.label});
+  final Function()? onImageRemoved;
+  ImageUploadWidget(
+      {super.key,
+      this.image,
+      this.imageUrl,
+      this.onImageSelected,
+      this.onImageRemoved,
+      required this.label});
 
-  @override
-  State<ImageUploadWidget> createState() => _ImageUploadWidgetState();
-}
-
-class _ImageUploadWidgetState extends State<ImageUploadWidget> {
   final picker = ImagePicker();
 
   Future imagePicker() async {
     final pickerImage = await picker.pickImage(source: ImageSource.gallery);
 
     if (pickerImage != null) {
-      setState(() {
-        widget.onImageSelected?.call(File(pickerImage.path));
-      });
+      onImageSelected?.call(File(pickerImage.path));
     }
   }
 
@@ -38,7 +38,7 @@ class _ImageUploadWidgetState extends State<ImageUploadWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.label,
+            label,
             style: TextStyle(
               fontSize: 14,
               color: AppColors.textGrey,
@@ -46,7 +46,7 @@ class _ImageUploadWidgetState extends State<ImageUploadWidget> {
             ),
           ),
           const SizedBox(height: 7),
-          if (widget.image == null)
+          if (image == null)
             InkWell(
               borderRadius: BorderRadius.circular(4),
               onTap: imagePicker,
@@ -67,7 +67,7 @@ class _ImageUploadWidgetState extends State<ImageUploadWidget> {
                 ),
               ),
             ),
-          if (widget.image != null)
+          if (image != null || imageUrl != null)
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -77,7 +77,9 @@ class _ImageUploadWidgetState extends State<ImageUploadWidget> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     image: DecorationImage(
-                      image: FileImage(widget.image!),
+                      image: imageUrl != null
+                          ? NetworkImage(imageUrl!)
+                          : FileImage(image!),
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -85,9 +87,8 @@ class _ImageUploadWidgetState extends State<ImageUploadWidget> {
                 InkWell(
                   borderRadius: BorderRadius.circular(4),
                   onTap: () {
-                    setState(() {
-                      widget.onImageSelected?.call(null);
-                    });
+                    onImageSelected?.call(null);
+                    onImageRemoved?.call();
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),

@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
+import 'package:cloud_kitchen_app/services/auth_service.dart';
 import 'package:cloud_kitchen_app/widgets/screen_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -173,7 +174,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           height: 48,
                           width: MediaQuery.of(context).size.width * 0.9,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              AuthService().signOut();
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primaryBlue,
                               // padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),

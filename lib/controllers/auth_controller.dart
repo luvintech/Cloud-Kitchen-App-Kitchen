@@ -3,6 +3,7 @@ import 'package:cloud_kitchen_app/features/loader_overlay/loader_overlay.dart';
 import 'package:cloud_kitchen_app/gates/auth_gate.dart';
 import 'package:cloud_kitchen_app/services/auth_service.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class AuthController extends ChangeNotifier {
   final TextEditingController phoneController = TextEditingController();
@@ -19,116 +20,144 @@ class AuthController extends ChangeNotifier {
     (index) => TextEditingController(),
   );
 
-  void sendOtp(BuildContext context) {
-    LoaderOverlay.show(context);
+  @override
+  void dispose() {
+    phoneController.dispose();
+    for (var controller in otpControllers) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  void sendOtp(BuildContext context) async {
+    LoaderOverlay.show();
     try {
-      AuthService()
-          .sendOTP(context, "+91${phoneController.text}")
-          .then((value) {
-        LoaderOverlay.hide(context);
-        if (value) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("OTP sent successfully"),
-            ),
-          );
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => OtpScreen(),
-            ),
-          );
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("Failed to send OTP"),
-            ),
-          );
-        }
-      });
+      final result =
+          await AuthService().sendOTP(context, "+91${phoneController.text}");
+      LoaderOverlay.hide();
+      if (result) {
+        Fluttertoast.showToast(
+          msg: "OTP sent successfully",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          timeInSecForIosWeb: 1,
+          fontSize: 16.0,
+        );
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => OtpScreen(),
+          ),
+        );
+      } else {
+        Fluttertoast.showToast(
+          msg: "Failed to send OTP",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          timeInSecForIosWeb: 1,
+          backgroundColor: Colors.red,
+          fontSize: 16.0,
+        );
+      }
     } catch (e) {
-      LoaderOverlay.hide(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Error sending OTP"),
-        ),
+      LoaderOverlay.hide();
+      Fluttertoast.showToast(
+        msg: "Error sending OTP: ${e.toString()}",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        timeInSecForIosWeb: 1,
+        backgroundColor: Colors.red,
+        fontSize: 16.0,
       );
     }
   }
 
-  bool resendOtp(BuildContext context) {
-    LoaderOverlay.show(context);
+  Future<bool> resendOtp(BuildContext context) async {
+    LoaderOverlay.show();
     try {
-      AuthService()
-          .sendOTP(context, "+91${phoneController.text}")
-          .then((value) {
-        LoaderOverlay.hide(context);
-        if (value) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("OTP resent successfully"),
-            ),
-          );
-          return true;
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("Failed to resend OTP"),
-            ),
-          );
-          return false;
-        }
-      });
+      final result =
+          await AuthService().sendOTP(context, "+91${phoneController.text}");
+      LoaderOverlay.hide();
+      if (result) {
+        Fluttertoast.showToast(
+          msg: "OTP resent successfully",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          timeInSecForIosWeb: 1,
+          fontSize: 16.0,
+        );
+        return true;
+      } else {
+        Fluttertoast.showToast(
+          msg: "Failed to resend OTP",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          timeInSecForIosWeb: 1,
+          backgroundColor: Colors.red,
+          fontSize: 16.0,
+        );
+        return false;
+      }
     } catch (e) {
-      LoaderOverlay.hide(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Error resending OTP"),
-        ),
+      LoaderOverlay.hide();
+      Fluttertoast.showToast(
+        msg: "Error resending OTP: ${e.toString()}",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        timeInSecForIosWeb: 1,
+        backgroundColor: Colors.red,
+        fontSize: 16.0,
       );
       return false;
     }
-    return false;
   }
 
-  void verifyOtp(BuildContext context) {
+  void verifyOtp(BuildContext context) async {
     String otp = otpControllers.map((controller) => controller.text).join();
-    if (otp.length < 4) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Please enter a valid 4-digit OTP"),
-        ),
+    if (otp.length < 6) {
+      Fluttertoast.showToast(
+        msg: "Please enter a valid OTP",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        timeInSecForIosWeb: 1,
+        backgroundColor: Colors.red,
+        fontSize: 16.0,
       );
       return;
     }
 
-    LoaderOverlay.show(context);
+    LoaderOverlay.show();
     try {
-      AuthService().verifyOTP(context, otp).then((value) {
-        LoaderOverlay.hide(context);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("OTP verified successfully"),
-          ),
-        );
-        phoneController.clear();
-        for (var controller in otpControllers) {
-          controller.clear();
-        }
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => AuthGate(),
-          ),
-          (router) => false,
-        );
-      });
-    } catch (e) {
-      LoaderOverlay.hide(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Error verifying OTP"),
+      await AuthService().verifyOTP(context, otp);
+      LoaderOverlay.hide();
+      Fluttertoast.showToast(
+        msg: "OTP verified successfully",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        timeInSecForIosWeb: 1,
+        fontSize: 16.0,
+      );
+      phoneController.clear();
+      isTermsAccepted = false;
+      for (var controller in otpControllers) {
+        controller.clear();
+      }
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(
+          builder: (context) => AuthGate(),
         ),
+        (router) => false,
+      );
+    } catch (e) {
+      LoaderOverlay.hide();
+      Fluttertoast.showToast(
+        msg: "Error verifying OTP: ${e.toString()}",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        timeInSecForIosWeb: 1,
+        backgroundColor: Colors.red,
+        fontSize: 16.0,
       );
     }
   }

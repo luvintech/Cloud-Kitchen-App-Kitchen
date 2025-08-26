@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_kitchen_app/features/bottom_nav.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/restaurant_registration_screen.dart';
 import 'package:cloud_kitchen_app/services/auth_service.dart';
+import 'package:cloud_kitchen_app/widgets/screen_wrapper.dart';
 import 'package:flutter/material.dart';
 
 class NewRestaurantGate extends StatelessWidget {
@@ -12,9 +13,14 @@ class NewRestaurantGate extends StatelessWidget {
     return StreamBuilder<DocumentSnapshot>(
       stream: FirebaseFirestore.instance
           .collection("restaurants")
-          .doc(AuthService().getcurrentuser().uid)
+          .doc(AuthService().getcurrentuser()!.uid)
           .snapshots(),
       builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return ScreenWrapper(
+            child: Scaffold(),
+          );
+        }
         if (snapshot.hasData && snapshot.data!.exists) {
           return BottomNav();
         } else {

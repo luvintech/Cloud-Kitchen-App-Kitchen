@@ -2,15 +2,11 @@ import 'package:cloud_kitchen_app/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_radio/easy_radio.dart';
 
-class FoodPreferenceRadios extends StatefulWidget {
-  const FoodPreferenceRadios({super.key});
-
-  @override
-  State<FoodPreferenceRadios> createState() => _FoodPreferenceRadiosState();
-}
-
-class _FoodPreferenceRadiosState extends State<FoodPreferenceRadios> {
-  String? foodPreference;
+class FoodPreferenceRadios extends StatelessWidget {
+  final String? foodPreference;
+  final Function(String?)? onChange;
+  const FoodPreferenceRadios(
+      {super.key, required this.foodPreference, required this.onChange});
 
   @override
   Widget build(BuildContext context) {
@@ -34,9 +30,7 @@ class _FoodPreferenceRadiosState extends State<FoodPreferenceRadios> {
                 value: 'Veg',
                 groupValue: foodPreference,
                 onChanged: (value) {
-                  setState(() {
-                    foodPreference = value ?? 'Veg';
-                  });
+                  onChange?.call("Veg");
                 },
                 radius: 10,
                 inactiveBorderColor: Color(0xFFD0D5DD),
@@ -58,9 +52,7 @@ class _FoodPreferenceRadiosState extends State<FoodPreferenceRadios> {
                 value: "Nonveg",
                 groupValue: foodPreference,
                 onChanged: (value) {
-                  setState(() {
-                    foodPreference = value ?? 'Nonveg';
-                  });
+                  onChange?.call("Nonveg");
                 },
                 radius: 10,
                 inactiveBorderColor: Color(0xFFD0D5DD),
@@ -82,9 +74,7 @@ class _FoodPreferenceRadiosState extends State<FoodPreferenceRadios> {
                 value: "Both",
                 groupValue: foodPreference,
                 onChanged: (value) {
-                  setState(() {
-                    foodPreference = value ?? 'Both';
-                  });
+                  onChange?.call("Both");
                 },
                 radius: 10,
                 inactiveBorderColor: Color(0xFFD0D5DD),

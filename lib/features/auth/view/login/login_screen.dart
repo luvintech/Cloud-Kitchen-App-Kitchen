@@ -50,9 +50,11 @@ class _LoginScreenState extends State<LoginScreen>
       final authController =
           Provider.of<AuthController>(context, listen: false);
       authController.phoneController.addListener(() {
-        setState(() {
-          _hasPhoneNumber = authController.phoneController.text.length == 10;
-        });
+        if (mounted) {
+          setState(() {
+            _hasPhoneNumber = authController.phoneController.text.length == 10;
+          });
+        }
       });
     });
   }

@@ -22,40 +22,72 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   void initState() {
     super.initState();
-    _startTimer();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _focusNodes[0].requestFocus();
-    });
+    try {
+      _startTimer();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _focusNodes.isNotEmpty) {
+          try {
+            _focusNodes[0].requestFocus();
+          } catch (e) {
+            print('Error requesting focus: $e');
+          }
+        }
+      });
+    } catch (e) {
+      print('Error in initState: $e');
+    }
   }
 
   String get formattedTime => _timerSeconds.toString().padLeft(2, '0');
   void _startTimer() {
-    _timer?.cancel();
-    setState(() {
-      _timerSeconds = 30;
-    });
-
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (_timerSeconds > 0) {
+    try {
+      _timer?.cancel();
+      if (mounted) {
         setState(() {
-          _timerSeconds--;
+          _timerSeconds = 30;
         });
-      } else {
-        _timer?.cancel();
       }
-    });
+
+      _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (_timerSeconds > 0) {
+          if (mounted) {
+            setState(() {
+              _timerSeconds--;
+            });
+          }
+        } else {
+          timer.cancel();
+          _timer = null;
+        }
+      });
+    } catch (e) {
+      print('Error starting timer: $e');
+    }
   }
 
-  void _resendOtp() {
-    final bool sent =
-        Provider.of<AuthController>(context, listen: false).resendOtp(context);
-    if (sent) {
-      _startTimer();
+  void _resendOtp() async {
+    try {
+      final bool sent =
+          await Provider.of<AuthController>(context, listen: false)
+              .resendOtp(context);
+      if (sent) {
+        _startTimer();
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error resending OTP: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     }
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     for (var focusNode in _focusNodes) {
       focusNode.dispose();
     }
@@ -85,28 +117,39 @@ class _OtpScreenState extends State<OtpScreen> {
             textAlignVertical: TextAlignVertical.center,
             maxLength: 1,
             onChanged: (values) {
-              if (values.length > 1) {
-                for (int i = 0; i < value.otpControllers.length; i++) {
-                  value.otpControllers[i].text =
-                      i < values.length ? values[i] : '';
+              try {
+                if (values.length > 1) {
+                  // Handle paste operation
+                  for (int i = 0;
+                      i < value.otpControllers.length && i < values.length;
+                      i++) {
+                    value.otpControllers[i].text = values[i];
+                  }
+                  int lastFilled = values.length < value.otpControllers.length
+                      ? values.length
+                      : value.otpControllers.length - 1;
+                  if (lastFilled >= 0 && lastFilled < _focusNodes.length) {
+                    FocusScope.of(context)
+                        .requestFocus(_focusNodes[lastFilled]);
+                  }
+                } else if (values.isEmpty && index > 0) {
+                  FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
+                } else if (values.isNotEmpty &&
+                    index < value.otpControllers.length - 1) {
+                  FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
                 }
-                int lastFilled = values.length < value.otpControllers.length
-                    ? values.length
-                    : value.otpControllers.length - 1;
-                FocusScope.of(context).requestFocus(_focusNodes[lastFilled]);
-              } else if (values.isEmpty && index > 0) {
-                FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
-              } else if (values.isNotEmpty &&
-                  index < value.otpControllers.length - 1) {
-                FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
-              }
 
-              bool allFilled = value.otpControllers.every(
-                (controller) => controller.text.isNotEmpty,
-              );
-              setState(() {
-                _hasOtp = allFilled;
-              });
+                bool allFilled = value.otpControllers.every(
+                  (controller) => controller.text.isNotEmpty,
+                );
+                if (mounted) {
+                  setState(() {
+                    _hasOtp = allFilled;
+                  });
+                }
+              } catch (e) {
+                print('Error in onChanged: $e');
+              }
             },
             decoration: InputDecoration(
               contentPadding: EdgeInsets.zero,
@@ -240,8 +283,23 @@ class _OtpScreenState extends State<OtpScreen> {
             child: ElevatedButton(
               onPressed: () {
                 if (_hasOtp) {
-                  Provider.of<AuthController>(context, listen: false)
-                      .verifyOtp(context);
+                  try {
+                    final authController =
+                        Provider.of<AuthController>(context, listen: false);
+                    authController.verifyOtp(context);
+                  } catch (e) {
+                    // Handle any errors that might occur
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Error verifying OTP: ${e.toString()}'),
+                          backgroundColor: Colors.red,
+                          duration: Duration(seconds: 3),
+                        ),
+                      );
+                    }
+                    print('Error in OTP verification: $e');
+                  }
                 }
               },
               style: ElevatedButton.styleFrom(

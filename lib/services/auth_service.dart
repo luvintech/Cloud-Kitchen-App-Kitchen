@@ -1,8 +1,7 @@
 import 'dart:async';
-
-import 'package:cloud_kitchen_app/gates/auth_gate.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class AuthService {
   static final AuthService _instance = AuthService._internal();
@@ -17,34 +16,47 @@ class AuthService {
 
   String _verificationId = '';
 
-  User getcurrentuser() {
-    return _auth.currentUser!;
+  User? getcurrentuser() {
+    return _auth.currentUser;
   }
 
   Future<bool> sendOTP(BuildContext context, String phoneNumber) async {
     final completer = Completer<bool>();
-    await _auth.verifyPhoneNumber(
-      phoneNumber: phoneNumber,
-      timeout: Duration(seconds: 60),
-      verificationCompleted: (PhoneAuthCredential credential) async {
-        await _auth.signInWithCredential(credential);
-      },
-      verificationFailed: (FirebaseAuthException e) {
-        completer.complete(false);
-      },
-      codeSent: (String verificationId, int? resendToken) async {
-        _verificationId = verificationId;
-
-        completer.complete(true);
-      },
-      codeAutoRetrievalTimeout: (String verificationId) {
-        _verificationId = verificationId;
-      },
-    );
+    try {
+      await _auth.verifyPhoneNumber(
+        phoneNumber: phoneNumber,
+        timeout: Duration(seconds: 60),
+        verificationCompleted: (PhoneAuthCredential credential) async {
+          try {
+            await _auth.signInWithCredential(credential);
+            if (!completer.isCompleted) completer.complete(true);
+          } catch (e) {
+            if (!completer.isCompleted) completer.complete(false);
+          }
+        },
+        verificationFailed: (FirebaseAuthException e) {
+          if (!completer.isCompleted) completer.complete(false);
+          print('Verification failed: ${e.message}');
+        },
+        codeSent: (String verificationId, int? resendToken) async {
+          _verificationId = verificationId;
+          if (!completer.isCompleted) completer.complete(true);
+        },
+        codeAutoRetrievalTimeout: (String verificationId) {
+          _verificationId = verificationId;
+        },
+      );
+    } catch (e) {
+      if (!completer.isCompleted) completer.complete(false);
+    }
     return completer.future;
   }
 
-  Future verifyOTP(BuildContext context, String smsCode) async {
+  Future<bool> verifyOTP(BuildContext context, String smsCode) async {
+    if (_verificationId.isEmpty) {
+      throw Exception('Verification ID is empty. Please request OTP first.');
+    }
+
     PhoneAuthCredential credential = PhoneAuthProvider.credential(
       verificationId: _verificationId,
       smsCode: smsCode,
@@ -52,7 +64,10 @@ class AuthService {
 
     try {
       await _auth.signInWithCredential(credential);
-    } catch (e) {}
+      return true;
+    } catch (e) {
+      throw Exception('Failed to verify OTP: ${e.toString()}');
+    }
   }
 
   Future<void> signOut() async {
@@ -66,10 +81,13 @@ class AuthService {
       await _auth.signOut();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'requires-recent-login') {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("Need to reauthenticate before deleting."),
-          ),
+        Fluttertoast.showToast(
+          msg: "The user must reauthenticate before deleting.",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          timeInSecForIosWeb: 1,
+          backgroundColor: Colors.red,
+          fontSize: 16.0,
         );
 
         _auth.signOut();

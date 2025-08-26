@@ -1,24 +1,23 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:cloud_kitchen_app/constants/app_enums.dart';
 import 'package:flutter/material.dart';
 
 class RestaurantModel {
-  final String? docId;
-  final String? restaurantID;
-  final String restaurantName;
-  final FoodPreference foodPreference;
-  final num restaurantNumber;
-  final String restaurantPhotoRef;
-  final String restaurantPhotoURL;
-  final TimeOfDay averageDeliveryTime;
-  final TimeOfDay restaurantOpenTime;
-  final TimeOfDay restaurantCloseTime;
-  final GeoPoint reataurantLatLng;
-  final num pincode;
-  final String gmapUrl;
-  final String reataurantPolicy;
-  final DateTime createdOn;
-  final DateTime lastUpdatedOn;
+  String? docId;
+  String? restaurantID;
+  String restaurantName;
+  String foodPreference;
+  num restaurantNumber;
+  String? restaurantPhotoRef;
+  String? restaurantPhotoURL;
+  TimeOfDay averageDeliveryTime;
+  TimeOfDay restaurantOpenTime;
+  TimeOfDay restaurantCloseTime;
+  GeoPoint restaurantLatLng;
+  num pincode;
+  String gmapUrl;
+  String restaurantPolicy;
+  DateTime createdOn;
+  DateTime lastUpdatedOn;
 
   RestaurantModel({
     this.docId,
@@ -26,15 +25,15 @@ class RestaurantModel {
     required this.restaurantName,
     required this.foodPreference,
     required this.restaurantNumber,
-    required this.restaurantPhotoRef,
-    required this.restaurantPhotoURL,
+    this.restaurantPhotoRef,
+    this.restaurantPhotoURL,
     required this.averageDeliveryTime,
     required this.restaurantOpenTime,
     required this.restaurantCloseTime,
-    required this.reataurantLatLng,
+    required this.restaurantLatLng,
     required this.pincode,
     required this.gmapUrl,
-    required this.reataurantPolicy,
+    required this.restaurantPolicy,
     required this.createdOn,
     required this.lastUpdatedOn,
   });
@@ -44,17 +43,20 @@ class RestaurantModel {
       'docId': docId,
       'restaurantID': restaurantID,
       'restaurantName': restaurantName,
-      'foodPreference': foodPreference.name,
+      'foodPreference': foodPreference,
       'restaurantNumber': restaurantNumber,
       'restaurantPhotoRef': restaurantPhotoRef,
       'restaurantPhotoURL': restaurantPhotoURL,
-      'averageDeliveryTime': averageDeliveryTime,
-      'restaurantOpenTime': restaurantOpenTime,
-      'restaurantCloseTime': restaurantCloseTime,
-      'reataurantLatLng': reataurantLatLng,
+      'averageDeliveryTime': Timestamp.fromDate(DateTime(
+          2023, 1, 1, averageDeliveryTime.hour, averageDeliveryTime.minute)),
+      'restaurantOpenTime': Timestamp.fromDate(DateTime(
+          2023, 1, 1, restaurantOpenTime.hour, restaurantOpenTime.minute)),
+      'restaurantCloseTime': Timestamp.fromDate(DateTime(
+          2023, 1, 1, restaurantCloseTime.hour, restaurantCloseTime.minute)),
+      'restaurantLatLng': restaurantLatLng,
       'pincode': pincode,
       'gmapUrl': gmapUrl,
-      'reataurantPolicy': reataurantPolicy,
+      'restaurantPolicy': restaurantPolicy,
       'createdOn': createdOn,
       'lastUpdatedOn': lastUpdatedOn,
     };
