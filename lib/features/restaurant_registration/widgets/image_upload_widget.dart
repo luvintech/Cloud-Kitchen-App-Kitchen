@@ -46,7 +46,7 @@ class ImageUploadWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 7),
-          if (image == null)
+          if (image == null && imageUrl == null)
             InkWell(
               borderRadius: BorderRadius.circular(4),
               onTap: imagePicker,
@@ -77,9 +77,9 @@ class ImageUploadWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     image: DecorationImage(
-                      image: imageUrl != null
-                          ? NetworkImage(imageUrl!)
-                          : FileImage(image!),
+                      image: image != null
+                          ? FileImage(image!)
+                          : NetworkImage(imageUrl!),
                       fit: BoxFit.cover,
                     ),
                   ),

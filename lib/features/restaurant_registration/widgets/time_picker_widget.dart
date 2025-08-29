@@ -19,6 +19,7 @@ class TimePickerWidget extends StatelessWidget {
     return CustomFeild(
       label: lable,
       hint: hint ?? 'Select time',
+      hintColor: hint != null ? Colors.black : null,
       onTap: () => showTimePicker(
         context: context,
         initialTime: TimeOfDay.now(),

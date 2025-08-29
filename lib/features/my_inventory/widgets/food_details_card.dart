@@ -1,20 +1,15 @@
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
+import 'package:cloud_kitchen_app/controllers/inventory_controller.dart';
 import 'package:cloud_kitchen_app/features/bottom_sheets/product_bottomsheet.dart';
+import 'package:cloud_kitchen_app/models/dish_model.dart';
+import 'package:cloud_kitchen_app/widgets/shimmer_loading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 
-class FoodDetailsCard extends StatefulWidget {
-  final String itemName;
-  final double price;
-  const FoodDetailsCard(
-      {super.key, required this.itemName, required this.price});
-
-  @override
-  State<FoodDetailsCard> createState() => _FoodDetailsCardState();
-}
-
-class _FoodDetailsCardState extends State<FoodDetailsCard> {
-  bool isVeg = true;
+class FoodDetailsCard extends StatelessWidget {
+  final DishModel dish;
+  const FoodDetailsCard({super.key, required this.dish});
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +34,38 @@ class _FoodDetailsCardState extends State<FoodDetailsCard> {
                   height: 72,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
+                    color: Colors.grey[300],
                   ),
-                  child: Image.asset(
-                    'assets/food.jpg',
-                    fit: BoxFit.contain,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.network(
+                      dish.dishPhotoURL!,
+                      fit: BoxFit.cover,
+                      width: 137,
+                      height: 72,
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) {
+                          return child;
+                        }
+                        return SizedBox(
+                          width: 137,
+                          height: 72,
+                          child: ShimmerLoading(),
+                        );
+                      },
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          width: 137,
+                          height: 72,
+                          color: Colors.grey[200],
+                          child: Icon(
+                            Icons.image_not_supported,
+                            color: Colors.grey[400],
+                            size: 24,
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
                 const SizedBox(width: 15),
@@ -53,7 +76,7 @@ class _FoodDetailsCardState extends State<FoodDetailsCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.itemName,
+                        dish.dishName,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w400,
@@ -61,7 +84,7 @@ class _FoodDetailsCardState extends State<FoodDetailsCard> {
                         ),
                       ),
                       Text(
-                        '£${widget.price.toStringAsFixed(2)}',
+                        '£${dish.dishPrice}',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
@@ -85,7 +108,13 @@ class _FoodDetailsCardState extends State<FoodDetailsCard> {
                   ),
                   child: ElevatedButton(
                     onPressed: () {
-                      ProductBottomsheet.show(context, isEdit: true);
+                      Provider.of<InventoryController>(context, listen: false)
+                          .loadData(dish);
+                      ProductBottomsheet.show(
+                        context,
+                        isEdit: true,
+                        dish: dish,
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.all(0),
@@ -126,11 +155,10 @@ class _FoodDetailsCardState extends State<FoodDetailsCard> {
                   child: Transform.scale(
                     scale: 0.8,
                     child: Switch(
-                      value: isVeg,
+                      value: dish.dishInStock,
                       onChanged: (value) {
-                        setState(() {
-                          isVeg = value;
-                        });
+                        Provider.of<InventoryController>(context, listen: false)
+                            .updateStockStatus(dish.docID!, value);
                       },
                       inactiveThumbColor: Colors.white,
                       thumbIcon: WidgetStateProperty.resolveWith<Icon?>(

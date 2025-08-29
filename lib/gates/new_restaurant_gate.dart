@@ -18,7 +18,9 @@ class NewRestaurantGate extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return ScreenWrapper(
-            child: Scaffold(),
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+            ),
           );
         }
         if (snapshot.hasData && snapshot.data!.exists) {

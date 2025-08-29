@@ -29,7 +29,9 @@ class OwnerInfoGate extends StatelessWidget {
 
         if (snapshot.connectionState == ConnectionState.waiting) {
           return ScreenWrapper(
-            child: Scaffold(),
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+            ),
           );
         }
 

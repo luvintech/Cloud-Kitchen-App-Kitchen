@@ -20,6 +20,26 @@ class OwnerInfoService {
     }
   }
 
+  Future<String> getOwnerId() async {
+    try {
+      final user = AuthService().getcurrentuser();
+      final doc = await _firestore.collection('owners').doc(user!.uid).get();
+      if (doc.exists) {
+        final data = doc.data();
+        return data?['ownerId'] ?? '';
+      } else {
+        return '';
+      }
+    } catch (e) {
+      return '';
+    }
+  }
+
+  Stream<DocumentSnapshot<Map<String, dynamic>>> getOwnerInfoStream() {
+    final user = AuthService().getcurrentuser();
+    return _firestore.collection('owners').doc(user!.uid).snapshots();
+  }
+
   Future<String?> generateID() async {
     try {
       var tnxIDRef = _firestore.collection('app_data').doc('counters');

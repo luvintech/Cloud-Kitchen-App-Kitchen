@@ -1,5 +1,6 @@
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
 import 'package:cloud_kitchen_app/controllers/restaurant_registration_controller.dart';
+import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/avg_time_dropdown.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/food_preference_radios.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/image_upload_widget.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/time_picker_widget.dart';
@@ -75,13 +76,11 @@ class RestaurantRegistrationScreen extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: 20),
-                  TimePickerWidget(
-                    lable: "Average Time Take Deliver The Food",
-                    hint: value.avgTime != null
-                        ? "${value.avgTime!.hour}:${value.avgTime!.minute}"
-                        : null,
+                  AvgTimeDropdownWidget(
+                    label: "Average Time Take Deliver The Food",
                     isRequired: true,
-                    onTimeSelected: (time) {
+                    value: value.avgTime,
+                    onChanged: (time) {
                       value.setAvgTime(time);
                     },
                   ),
@@ -117,6 +116,7 @@ class RestaurantRegistrationScreen extends StatelessWidget {
                         : value.latLong != null
                             ? "${value.latLong!.latitude.toStringAsFixed(4)}° N  ${value.latLong!.longitude.toStringAsFixed(4)}° E"
                             : "Tap here to fetch your Latitude & Longitude",
+                    hintColor: value.latLong != null ? Colors.black : null,
                     suffixIcon: Padding(
                       padding: const EdgeInsets.all(14),
                       child: SvgPicture.asset(

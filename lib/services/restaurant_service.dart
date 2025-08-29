@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_kitchen_app/models/restaurant_model.dart';
 import 'package:cloud_kitchen_app/services/auth_service.dart';
+import 'package:cloud_kitchen_app/services/owner_info_service.dart';
 import 'package:intl/intl.dart';
 
 class RestaurantService {
@@ -13,6 +14,7 @@ class RestaurantService {
           .doc(AuthService().getcurrentuser()!.uid);
       restaurant.docId = docRef.id;
       restaurant.restaurantID = await generateID();
+      restaurant.ownerId = await OwnerInfoService().getOwnerId();
       await docRef.set(restaurant.toMap());
       return true;
     } catch (e) {

@@ -7,6 +7,16 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 class AuthController extends ChangeNotifier {
   final TextEditingController phoneController = TextEditingController();
+  final TextEditingController otpController = TextEditingController();
+
+  AuthController() {
+    phoneController.addListener(() {
+      notifyListeners();
+    });
+    otpController.addListener(() {
+      notifyListeners();
+    });
+  }
 
   bool isTermsAccepted = false;
 
@@ -15,17 +25,10 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  final List<TextEditingController> otpControllers = List.generate(
-    6,
-    (index) => TextEditingController(),
-  );
-
   @override
   void dispose() {
     phoneController.dispose();
-    for (var controller in otpControllers) {
-      controller.dispose();
-    }
+    otpController.dispose();
     super.dispose();
   }
 
@@ -113,7 +116,7 @@ class AuthController extends ChangeNotifier {
   }
 
   void verifyOtp(BuildContext context) async {
-    String otp = otpControllers.map((controller) => controller.text).join();
+    String otp = otpController.text.trim();
     if (otp.length < 6) {
       Fluttertoast.showToast(
         msg: "Please enter a valid OTP",
@@ -139,9 +142,8 @@ class AuthController extends ChangeNotifier {
       );
       phoneController.clear();
       isTermsAccepted = false;
-      for (var controller in otpControllers) {
-        controller.clear();
-      }
+      otpController.clear();
+      notifyListeners();
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(

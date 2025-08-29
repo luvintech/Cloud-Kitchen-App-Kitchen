@@ -33,8 +33,8 @@ class RestaurantRegistrationController extends ChangeNotifier {
 
   String? imageUrl;
 
-  TimeOfDay? avgTime;
-  void setAvgTime(TimeOfDay? time) {
+  int? avgTime;
+  void setAvgTime(int? time) {
     avgTime = time;
     notifyListeners();
   }
@@ -163,6 +163,7 @@ class RestaurantRegistrationController extends ChangeNotifier {
     }
 
     RestaurantModel restaurant = RestaurantModel(
+      isFeatured: false,
       restaurantName: restaurantNameController.text.trim(),
       foodPreference: foodPreference!,
       restaurantNumber: phoneNumber,
@@ -173,6 +174,8 @@ class RestaurantRegistrationController extends ChangeNotifier {
       pincode: pincode,
       gmapUrl: googleMapLinkController.text.trim(),
       restaurantPolicy: restaurantPolicyController.text.trim(),
+      reviewCount: 0,
+      rating: 0,
       createdOn: DateTime.now(),
       lastUpdatedOn: DateTime.now(),
     );

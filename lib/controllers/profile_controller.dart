@@ -1,0 +1,25 @@
+import 'dart:async';
+
+import 'package:cloud_kitchen_app/models/owner_info_model.dart';
+import 'package:cloud_kitchen_app/services/owner_info_service.dart';
+import 'package:flutter/material.dart';
+
+class ProfileController extends ChangeNotifier {
+  StreamSubscription? ownerInfoSubscription;
+  OwnerInfoModel? ownerInfo;
+
+  void listenOwnerInfo() {
+    ownerInfoSubscription =
+        OwnerInfoService().getOwnerInfoStream().listen((snapshot) {
+      if (snapshot.exists) {
+        ownerInfo =
+            OwnerInfoModel.fromJson(snapshot.data() as Map<String, dynamic>);
+        notifyListeners();
+      }
+    });
+  }
+
+  ProfileController() {
+    listenOwnerInfo();
+  }
+}

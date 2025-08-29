@@ -14,6 +14,7 @@ class CustomFeild extends StatelessWidget {
   final Widget? prefixIcon;
   final int? maxLines;
   final int? maxLength;
+  final Color? hintColor;
 
   const CustomFeild({
     super.key,
@@ -29,6 +30,7 @@ class CustomFeild extends StatelessWidget {
     this.maxLines = 1,
     this.maxLength,
     this.prefixIcon,
+    this.hintColor,
   });
 
   @override
@@ -73,8 +75,9 @@ class CustomFeild extends StatelessWidget {
               prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,
               hintText: hint,
-              hintStyle: const TextStyle(
-                  color: Color(0xFF667085), fontWeight: FontWeight.w400),
+              hintStyle: TextStyle(
+                  color: hintColor ?? Color(0xFF667085),
+                  fontWeight: FontWeight.w400),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide:
