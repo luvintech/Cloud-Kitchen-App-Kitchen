@@ -6,6 +6,7 @@ class RestaurantModel {
   String? restaurantID;
   String? ownerId;
   bool isFeatured;
+  bool isApproved;
   String restaurantName;
   String foodPreference;
   num restaurantNumber;
@@ -28,6 +29,7 @@ class RestaurantModel {
     this.restaurantID,
     this.ownerId,
     required this.isFeatured,
+    required this.isApproved,
     required this.restaurantName,
     required this.foodPreference,
     required this.restaurantNumber,
@@ -52,6 +54,7 @@ class RestaurantModel {
       'restaurantID': restaurantID,
       'ownerId': ownerId,
       'isFeatured': isFeatured,
+      'isApproved': isApproved,
       'restaurantName': restaurantName,
       'foodPreference': foodPreference,
       'restaurantNumber': restaurantNumber,
@@ -81,6 +84,7 @@ class RestaurantModel {
       restaurantID: json['restaurantID'],
       ownerId: json['ownerId'],
       isFeatured: json['isFeatured'] ?? false,
+      isApproved: json['isApproved'] ?? false,
       restaurantName: json['restaurantName'] ?? '',
       foodPreference: json['foodPreference'] ?? '',
       restaurantNumber: json['restaurantNumber'] ?? 0,
@@ -120,6 +124,7 @@ class RestaurantModel {
     String? restaurantID,
     String? ownerId,
     bool? isFeatured,
+    bool? isApproved,
     String? restaurantName,
     String? foodPreference,
     num? restaurantNumber,
@@ -142,6 +147,7 @@ class RestaurantModel {
       restaurantID: restaurantID ?? this.restaurantID,
       ownerId: ownerId ?? this.ownerId,
       isFeatured: isFeatured ?? this.isFeatured,
+      isApproved: isApproved ?? this.isApproved,
       restaurantName: restaurantName ?? this.restaurantName,
       foodPreference: foodPreference ?? this.foodPreference,
       restaurantNumber: restaurantNumber ?? this.restaurantNumber,

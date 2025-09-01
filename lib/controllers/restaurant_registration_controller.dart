@@ -164,6 +164,7 @@ class RestaurantRegistrationController extends ChangeNotifier {
 
     RestaurantModel restaurant = RestaurantModel(
       isFeatured: false,
+      isApproved: false,
       restaurantName: restaurantNameController.text.trim(),
       foodPreference: foodPreference!,
       restaurantNumber: phoneNumber,

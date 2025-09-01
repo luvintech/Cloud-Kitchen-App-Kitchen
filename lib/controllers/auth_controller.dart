@@ -25,13 +25,6 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  @override
-  void dispose() {
-    phoneController.dispose();
-    otpController.dispose();
-    super.dispose();
-  }
-
   void sendOtp(BuildContext context) async {
     LoaderOverlay.show();
     try {

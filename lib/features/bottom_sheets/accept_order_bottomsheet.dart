@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
 import 'package:cloud_kitchen_app/controllers/order_controller.dart';
-import 'package:cloud_kitchen_app/features/bottom_sheets/accepted_successfully_bottomsheet.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/time_picker_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
