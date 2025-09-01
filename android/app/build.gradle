@@ -46,4 +46,11 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation 'com.google.android.gms:play-services-auth:20.7.0'
 }
+configurations.all {
+    resolutionStrategy {
+        force 'com.google.firebase:firebase-iid:21.1.0'
+        force 'com.google.firebase:firebase-messaging:23.2.1'
+    }
+}
+
 apply plugin: 'com.google.gms.google-services'

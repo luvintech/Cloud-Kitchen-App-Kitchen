@@ -203,7 +203,7 @@ class RestaurantRegistrationController extends ChangeNotifier {
           textColor: Colors.white,
           fontSize: 16.0,
         );
-        clearFeilds();
+        clearFields();
       } else {
         Fluttertoast.showToast(
           msg: "Failed to save information. Please try again.",
@@ -221,7 +221,7 @@ class RestaurantRegistrationController extends ChangeNotifier {
     }
   }
 
-  void clearFeilds() {
+  void clearFields() {
     restaurantNameController.clear();
     foodPreference = null;
     phoneController.clear();

@@ -15,7 +15,7 @@ class MyInventoryScreen extends StatelessWidget {
     return Consumer<InventoryController>(
       builder: (context, value, child) => ScreenWrapper(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.transparent,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
@@ -163,9 +163,42 @@ class MyInventoryScreen extends StatelessWidget {
                     : SingleChildScrollView(
                         physics: BouncingScrollPhysics(),
                         child: Column(
-                          children: value.dishes
-                              .map((data) => FoodDetailsCard(dish: data))
-                              .toList(),
+                          children: [
+                            ...value.dishes
+                                .map((data) => FoodDetailsCard(dish: data)),
+                            if ((value.totalCount ?? 0) > value.itemLimit)
+                              Container(
+                                height: 40,
+                                width: 153,
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryBlue,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: ElevatedButton(
+                                  onPressed: () {
+                                    value.increaseItemLimit();
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    padding: EdgeInsets.all(0),
+                                    backgroundColor: Colors.transparent,
+                                    shadowColor: Colors.transparent,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    "See More Product",
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            if ((value.totalCount ?? 0) > value.itemLimit)
+                              const SizedBox(height: 10),
+                          ],
                         ),
                       ),
               ),

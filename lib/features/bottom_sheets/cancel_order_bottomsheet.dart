@@ -1,13 +1,14 @@
 import 'dart:ui';
-
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
-import 'package:cloud_kitchen_app/features/bottom_sheets/cancelled_successfully_bottomsheet.dart';
+import 'package:cloud_kitchen_app/controllers/order_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class CancelOrderBottomsheet extends StatelessWidget {
-  const CancelOrderBottomsheet({super.key});
+  final String orderId;
+  const CancelOrderBottomsheet({super.key, required this.orderId});
 
-  static Future<void> show(BuildContext context) async {
+  static Future<void> show(BuildContext context, String orderId) async {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -25,7 +26,9 @@ class CancelOrderBottomsheet extends StatelessWidget {
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: const CancelOrderBottomsheet(),
+            child: CancelOrderBottomsheet(
+              orderId: orderId,
+            ),
           ),
         ],
       ),
@@ -146,8 +149,8 @@ class CancelOrderBottomsheet extends StatelessWidget {
                     ),
                     child: ElevatedButton(
                       onPressed: () {
-                        Navigator.pop(context);
-                        CancelledSuccessfullyBottomsheet.show(context);
+                        Provider.of<OrderController>(context, listen: false)
+                            .rejectOrder(context, orderId);
                       },
                       style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.all(0),

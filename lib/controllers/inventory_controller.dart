@@ -16,17 +16,31 @@ class InventoryController extends ChangeNotifier {
   StreamSubscription? inventorySubscription;
   User? user = AuthService().getcurrentuser();
   bool isLoading = false;
+  int itemLimit = 5;
+  void increaseItemLimit() {
+    itemLimit += 5;
+    notifyListeners();
+    listenDishes();
+  }
+
+  int? totalCount;
 
   void setLoading(bool value) {
     isLoading = value;
     notifyListeners();
   }
 
+  void getTotalCount() async {
+    totalCount = await InventoryService().getTotalInventoryCount();
+    notifyListeners();
+  }
+
   List<DishModel> dishes = [];
 
   void listenDishes() {
+    inventorySubscription?.cancel();
     inventorySubscription =
-        InventoryService().listenInventory().listen((snapshot) {
+        InventoryService().listenInventory(limit: itemLimit).listen((snapshot) {
       setLoading(true);
       for (var doc in snapshot.docChanges) {
         final dish = DishModel.fromMap(doc.doc.data() as Map<String, dynamic>);
@@ -46,7 +60,9 @@ class InventoryController extends ChangeNotifier {
           dishes.removeWhere((a) => a.docID == dish.docID);
         }
       }
+      dishes.sort((a, b) => b.createdOn.compareTo(a.createdOn));
       isLoading = false;
+      getTotalCount();
       notifyListeners();
     });
   }
@@ -67,6 +83,7 @@ class InventoryController extends ChangeNotifier {
   final TextEditingController dishPriceController = TextEditingController();
 
   InventoryController() {
+    getTotalCount();
     listenDishes();
     dishNameController.addListener(() {
       notifyListeners();
@@ -231,5 +248,13 @@ class InventoryController extends ChangeNotifier {
     imageFile = null;
     imageUrl = null;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    inventorySubscription?.cancel();
+    dishNameController.dispose();
+    dishPriceController.dispose();
+    super.dispose();
   }
 }

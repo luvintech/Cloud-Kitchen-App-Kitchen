@@ -2,6 +2,7 @@ import 'package:cloud_kitchen_app/features/loader_overlay/loader_overlay.dart';
 import 'package:cloud_kitchen_app/models/owner_info_model.dart';
 import 'package:cloud_kitchen_app/services/auth_service.dart';
 import 'package:cloud_kitchen_app/services/owner_info_service.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
@@ -21,6 +22,7 @@ class OwnerInfoController extends ChangeNotifier {
 
   Future<void> saveOwnerInfo() async {
     LoaderOverlay.show();
+    final token = await FirebaseMessaging.instance.getToken();
     OwnerInfoModel ownerInfo = OwnerInfoModel(
       firstName: firstNameController.text.trim(),
       lastName: lastNameController.text.isNotEmpty
@@ -29,6 +31,7 @@ class OwnerInfoController extends ChangeNotifier {
       email:
           emailController.text.isNotEmpty ? emailController.text.trim() : null,
       mobileNumber: AuthService().getcurrentuser()!.phoneNumber!,
+      fcmToken: token ?? '',
       createdOn: DateTime.now(),
       updatedOn: DateTime.now(),
     );

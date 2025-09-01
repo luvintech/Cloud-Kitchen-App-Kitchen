@@ -5,6 +5,7 @@ class OwnerInfoModel {
   String? lastName;
   String? email;
   String mobileNumber;
+  String fcmToken;
   String? docId;
   String? ownerId;
   DateTime createdOn;
@@ -15,6 +16,7 @@ class OwnerInfoModel {
     this.lastName,
     this.email,
     required this.mobileNumber,
+    required this.fcmToken,
     this.docId,
     this.ownerId,
     required this.createdOn,
@@ -27,6 +29,7 @@ class OwnerInfoModel {
       lastName: json['lastName'] as String?,
       email: json['email'] as String?,
       mobileNumber: json['mobileNumber'] as String,
+      fcmToken: json['fcmToken'] as String,
       docId: json['docId'] as String?,
       ownerId: json['ownerId'] as String?,
       createdOn: _dateTimeFromTimestamp(json['createdOn']),
@@ -47,6 +50,7 @@ class OwnerInfoModel {
       'lastName': lastName,
       'email': email,
       'mobileNumber': mobileNumber,
+      'fcmToken': fcmToken,
       'docId': docId,
       'ownerId': ownerId,
       'createdOn': createdOn,
@@ -59,6 +63,7 @@ class OwnerInfoModel {
     String? lastName,
     String? email,
     String? mobileNumber,
+    String? fcmToken,
     String? docId,
     String? ownerId,
     DateTime? createdOn,
@@ -69,6 +74,7 @@ class OwnerInfoModel {
       lastName: lastName ?? this.lastName,
       email: email ?? this.email,
       mobileNumber: mobileNumber ?? this.mobileNumber,
+      fcmToken: fcmToken ?? this.fcmToken,
       docId: docId ?? this.docId,
       ownerId: ownerId ?? this.ownerId,
       createdOn: createdOn ?? this.createdOn,

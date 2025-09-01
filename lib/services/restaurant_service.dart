@@ -9,9 +9,15 @@ class RestaurantService {
 
   Future<bool> saveRestaurantInfo(RestaurantModel restaurant) async {
     try {
+      final user = AuthService().getcurrentuser();
+      if (user == null) {
+        print('Error: No authenticated user found');
+        return false;
+      }
+      
       final docRef = _firestore
           .collection('restaurants')
-          .doc(AuthService().getcurrentuser()!.uid);
+          .doc(user.uid);
       restaurant.docId = docRef.id;
       restaurant.restaurantID = await generateID();
       restaurant.ownerId = await OwnerInfoService().getOwnerId();

@@ -1,16 +1,11 @@
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
+import 'package:cloud_kitchen_app/models/order_model.dart';
+import 'package:cloud_kitchen_app/widgets/shimmer_loading.dart';
 import 'package:flutter/material.dart';
 
 class FoodTile extends StatelessWidget {
-  final String itemName;
-  final double price;
-  final int quantity;
-  const FoodTile({
-    super.key,
-    required this.itemName,
-    required this.price,
-    required this.quantity,
-  });
+  final OrderItemModel item;
+  const FoodTile({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +18,38 @@ class FoodTile extends StatelessWidget {
             height: 72,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
+              color: Colors.grey[300],
             ),
-            child: Image.asset(
-              'assets/food.jpg',
-              fit: BoxFit.contain,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(
+                item.dishPhotoURL,
+                fit: BoxFit.cover,
+                width: 137,
+                height: 72,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child;
+                  }
+                  return SizedBox(
+                    width: 137,
+                    height: 72,
+                    child: ShimmerLoading(),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    width: 137,
+                    height: 72,
+                    color: Colors.grey[200],
+                    child: Icon(
+                      Icons.image_not_supported,
+                      color: Colors.grey[400],
+                      size: 24,
+                    ),
+                  );
+                },
+              ),
             ),
           ),
           const SizedBox(width: 10),
@@ -35,7 +58,7 @@ class FoodTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  itemName,
+                  item.dishName,
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w400,
@@ -46,7 +69,7 @@ class FoodTile extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      '£${price.toStringAsFixed(2)}',
+                      '£${item.dishPrice}.00',
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w600,
@@ -57,7 +80,7 @@ class FoodTile extends StatelessWidget {
                       width: 13,
                     ),
                     Text(
-                      'Qty: $quantity',
+                      'Qty: ${item.quantity}',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w400,

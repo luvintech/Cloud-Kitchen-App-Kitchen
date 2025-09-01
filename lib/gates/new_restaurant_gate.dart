@@ -16,6 +16,11 @@ class NewRestaurantGate extends StatelessWidget {
           .doc(AuthService().getcurrentuser()!.uid)
           .snapshots(),
       builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          print('Error in NewRestaurantGate: ${snapshot.error}');
+          return RestaurantRegistrationScreen();
+        }
+        
         if (snapshot.connectionState == ConnectionState.waiting) {
           return ScreenWrapper(
             child: Scaffold(

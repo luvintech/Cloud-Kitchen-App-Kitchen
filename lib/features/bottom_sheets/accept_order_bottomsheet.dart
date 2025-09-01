@@ -1,14 +1,28 @@
 import 'dart:ui';
 
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
+import 'package:cloud_kitchen_app/controllers/order_controller.dart';
 import 'package:cloud_kitchen_app/features/bottom_sheets/accepted_successfully_bottomsheet.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/time_picker_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class AcceptOrderBottomsheet extends StatefulWidget {
-  const AcceptOrderBottomsheet({super.key});
+  final String docId;
+  final String orderId;
+  final DateTime orderDate;
+  final String userName;
+  const AcceptOrderBottomsheet({
+    super.key,
+    required this.orderId,
+    required this.docId,
+    required this.orderDate,
+    required this.userName,
+  });
 
-  static Future<void> show(BuildContext context) async {
+  static Future<void> show(BuildContext context, String docId, String orderId,
+      DateTime orderDate, String userName) async {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -26,7 +40,12 @@ class AcceptOrderBottomsheet extends StatefulWidget {
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: const AcceptOrderBottomsheet(),
+            child: AcceptOrderBottomsheet(
+              docId: docId,
+              orderDate: orderDate,
+              orderId: orderId,
+              userName: userName,
+            ),
           ),
         ],
       ),
@@ -59,7 +78,7 @@ class _AcceptOrderBottomsheetState extends State<AcceptOrderBottomsheet> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 17),
             child: Text(
-              'Order ID: 3354654654526',
+              'Order ID: ${widget.orderId}',
               style: TextStyle(
                   fontSize: 16,
                   color: AppColors.textGrey,
@@ -81,7 +100,7 @@ class _AcceptOrderBottomsheetState extends State<AcceptOrderBottomsheet> {
                     ),
                   ),
                   TextSpan(
-                    text: 'Feb 16, 2022',
+                    text: DateFormat('MMM d, yyyy').format(widget.orderDate),
                     style: TextStyle(
                       color: Color(0xff1D2939),
                       fontSize: 16,
@@ -96,7 +115,7 @@ class _AcceptOrderBottomsheetState extends State<AcceptOrderBottomsheet> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 17),
             child: Text(
-              "Premkumar Angapan",
+              widget.userName,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
@@ -171,8 +190,10 @@ class _AcceptOrderBottomsheetState extends State<AcceptOrderBottomsheet> {
                     child: ElevatedButton(
                       onPressed: deliveryTime != null
                           ? () {
-                              Navigator.pop(context);
-                              AcceptedSuccessfullyBottomsheet().show(context);
+                              Provider.of<OrderController>(context,
+                                      listen: false)
+                                  .acceptOrder(
+                                      context, widget.docId, deliveryTime!);
                             }
                           : () {},
                       style: ElevatedButton.styleFrom(

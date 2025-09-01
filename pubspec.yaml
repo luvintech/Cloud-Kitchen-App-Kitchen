@@ -34,9 +34,11 @@ dependencies:
   easy_radio: ^0.0.3
   firebase_auth: ^6.0.1
   firebase_core: ^4.0.0
+  firebase_messaging: ^16.0.0
   firebase_storage: ^13.0.0
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^19.4.1
   flutter_overlay_manager: ^2.0.2
   flutter_svg: ^2.2.0
   fluttertoast: ^8.2.12
@@ -46,6 +48,7 @@ dependencies:
   pin_code_fields: ^8.0.1
   provider: ^6.1.5+1
   shared_preferences: ^2.5.3
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_lints: ^5.0.0

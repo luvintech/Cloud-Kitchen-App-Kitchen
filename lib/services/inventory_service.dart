@@ -6,12 +6,30 @@ import 'package:firebase_auth/firebase_auth.dart';
 class InventoryService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   User? user = AuthService().getcurrentuser();
-  Stream<QuerySnapshot> listenInventory() {
-    return _firestore
+
+  Future<int> getTotalInventoryCount() async {
+    try {
+      final querySnapshot = await _firestore
+          .collection('restaurants')
+          .doc(user!.uid)
+          .collection('inventory')
+          .get();
+      return querySnapshot.size;
+    } catch (e) {
+      print('Error getting total dish count: $e');
+      return 0;
+    }
+  }
+
+  Stream<QuerySnapshot> listenInventory({required int limit}) {
+    Query query = _firestore
         .collection('restaurants')
         .doc(user!.uid)
-        .collection('inventory')
-        .snapshots();
+        .collection('inventory');
+    query = query.orderBy('createdOn', descending: true);
+
+    query = query.limit(limit);
+    return query.snapshots();
   }
 
   Future<bool> addDish(DishModel dish) async {
@@ -53,7 +71,10 @@ class InventoryService {
           .doc(user!.uid)
           .collection('inventory')
           .doc(docID);
-      await docRef.update({'dishInStock': inStock});
+      await docRef.update({
+        'dishInStock': inStock,
+        'lastUpdatedOn': DateTime.now(),
+      });
       return true;
     } catch (e) {
       print('Error updating stock status: $e');
