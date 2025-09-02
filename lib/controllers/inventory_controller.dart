@@ -250,11 +250,20 @@ class InventoryController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void clearDatas() {
+    inventorySubscription?.cancel();
+    dishes.clear();
+    itemLimit = 5;
+    totalCount = null;
+  }
+
   @override
   void dispose() {
     inventorySubscription?.cancel();
     dishNameController.dispose();
     dishPriceController.dispose();
+    inventorySubscription?.cancel();
+    dishes.clear();
     super.dispose();
   }
 }

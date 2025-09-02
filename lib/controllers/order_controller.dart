@@ -156,4 +156,18 @@ class OrderController extends ChangeNotifier {
     fetchUsers();
     listenOrders();
   }
+
+  void clearDatas() {
+    orderSubscription?.cancel();
+    orders.clear();
+    itemLimit = 5;
+    totalCount = null;
+  }
+
+  @override
+  void dispose() {
+    orderSubscription?.cancel();
+    orders.clear();
+    super.dispose();
+  }
 }

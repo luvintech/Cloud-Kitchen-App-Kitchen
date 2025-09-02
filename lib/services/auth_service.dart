@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_kitchen_app/gates/auth_gate.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -70,8 +71,14 @@ class AuthService {
     }
   }
 
-  Future<void> signOut() async {
-    return await _auth.signOut();
+  Future<void> signOut(BuildContext context) async {
+    await _auth.signOut();
+
+    Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(
+          builder: (context) => AuthGate(),
+        ),
+        (route) => false);
   }
 
   Future deleteAccount(BuildContext context) async {

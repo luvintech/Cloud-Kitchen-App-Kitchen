@@ -9,6 +9,7 @@ class ProfileController extends ChangeNotifier {
   OwnerInfoModel? ownerInfo;
 
   void listenOwnerInfo() {
+    ownerInfoSubscription?.cancel();
     ownerInfoSubscription =
         OwnerInfoService().getOwnerInfoStream().listen((snapshot) {
       if (snapshot.exists) {
@@ -21,5 +22,17 @@ class ProfileController extends ChangeNotifier {
 
   ProfileController() {
     listenOwnerInfo();
+  }
+
+  void clearDatas() {
+    ownerInfoSubscription?.cancel();
+    ownerInfo = null;
+  }
+
+  @override
+  void dispose() {
+    ownerInfoSubscription?.cancel();
+    ownerInfo = null;
+    super.dispose();
   }
 }

@@ -219,7 +219,7 @@ class ProfileScreen extends StatelessWidget {
                                 final shouldLogout =
                                     await showLogoutDialog(context);
                                 if (shouldLogout == true) {
-                                  AuthService().signOut();
+                                  AuthService().signOut(context);
                                 }
                               },
                               style: ElevatedButton.styleFrom(

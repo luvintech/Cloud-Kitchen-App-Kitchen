@@ -75,6 +75,7 @@ class OrderModel {
   DateTime? approvedTime;
   DateTime? cancelledTime;
   DateTime? rejectedTime;
+  DateTime? deliveredTime;
   num? rating;
   int? reviewCount;
 
@@ -100,6 +101,7 @@ class OrderModel {
       this.approvedTime,
       this.cancelledTime,
       this.rejectedTime,
+      this.deliveredTime,
       this.rating,
       this.reviewCount});
 
@@ -150,6 +152,11 @@ class OrderModel {
                 ? (map['rejectedTime'] as Timestamp).toDate()
                 : map['rejectedTime']
             : null,
+        deliveredTime: map['deliveredTime'] != null
+            ? (map['deliveredTime'] is Timestamp)
+                ? (map['deliveredTime'] as Timestamp).toDate()
+                : map['deliveredTime']
+            : null,
         reviewCount: map['reviewCount'],
         rating: map['rating']);
   }
@@ -185,6 +192,8 @@ class OrderModel {
           cancelledTime != null ? Timestamp.fromDate(cancelledTime!) : null,
       'rejectedTime':
           rejectedTime != null ? Timestamp.fromDate(rejectedTime!) : null,
+      'deliveredTime':
+          deliveredTime != null ? Timestamp.fromDate(deliveredTime!) : null,
       'rating': rating,
       'reviewCount': reviewCount
     };
@@ -220,6 +229,7 @@ class OrderModel {
       DateTime? approvedTime,
       DateTime? cancelledTime,
       DateTime? rejectedTime,
+      DateTime? deliveredTime,
       num? rating,
       int? reviewCount}) {
     return OrderModel(
@@ -245,6 +255,7 @@ class OrderModel {
         approvedTime: approvedTime ?? this.approvedTime,
         cancelledTime: cancelledTime ?? this.cancelledTime,
         rejectedTime: rejectedTime ?? this.rejectedTime,
+        deliveredTime: deliveredTime ?? this.deliveredTime,
         reviewCount: reviewCount ?? this.reviewCount,
         rating: rating ?? this.rating);
   }
