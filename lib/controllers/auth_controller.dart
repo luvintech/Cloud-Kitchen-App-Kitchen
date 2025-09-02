@@ -7,7 +7,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 class AuthController extends ChangeNotifier {
   final TextEditingController phoneController = TextEditingController();
-  final TextEditingController otpController = TextEditingController();
+  TextEditingController otpController = TextEditingController();
 
   AuthController() {
     phoneController.addListener(() {

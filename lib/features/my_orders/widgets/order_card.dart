@@ -269,28 +269,6 @@ class OrderCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Discount',
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: Color(0xff667085),
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        Text(
-                          '-\$${order.discount.toStringAsFixed(2)}',
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: Color(0xff667085),
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
                   ],
                 ),
                 SizedBox(height: 12),

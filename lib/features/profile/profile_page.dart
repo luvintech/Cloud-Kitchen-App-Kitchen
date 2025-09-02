@@ -1,5 +1,12 @@
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
 import 'package:cloud_kitchen_app/controllers/profile_controller.dart';
+import 'package:cloud_kitchen_app/features/profile/about_us/about_us.dart';
+import 'package:cloud_kitchen_app/features/profile/cancellation_policy/cancellation_policy.dart';
+import 'package:cloud_kitchen_app/features/profile/contact_us/contact_us.dart';
+import 'package:cloud_kitchen_app/features/profile/faq/faq_screen.dart';
+import 'package:cloud_kitchen_app/features/profile/privacy_policy/privacy_policy.dart';
+import 'package:cloud_kitchen_app/features/profile/widgets/delete_dialog.dart';
+import 'package:cloud_kitchen_app/features/profile/widgets/logout_dialog.dart';
 import 'package:cloud_kitchen_app/services/auth_service.dart';
 import 'package:cloud_kitchen_app/widgets/screen_wrapper.dart';
 import 'package:flutter/material.dart';
@@ -136,31 +143,67 @@ class ProfileScreen extends StatelessWidget {
                             _buildSettingImageOption(
                               'About Us',
                               'assets/lock.svg',
-                              onTap: () {},
+                              onTap: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => AboutUsScreen(),
+                                  ),
+                                );
+                              },
                             ),
                             _buildDivider(),
                             _buildSettingImageOption(
                               'Contact Us',
                               'assets/lock.svg',
-                              onTap: () {},
+                              onTap: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => ContactUsScreen(),
+                                  ),
+                                );
+                              },
                             ),
                             _buildDivider(),
                             _buildSettingImageOption(
                               'Privacy Policy & Terms and Conditions',
                               'assets/lock.svg',
-                              onTap: () {},
+                              onTap: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => PrivacyPolicyScreen(),
+                                  ),
+                                );
+                              },
                             ),
                             _buildDivider(),
                             _buildSettingImageOption(
                               'Cancellation & Deletion Policy',
                               'assets/lock.svg',
-                              onTap: () {},
+                              onTap: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        CancellationPolicyScreen(),
+                                  ),
+                                );
+                              },
                             ),
                             _buildDivider(),
                             _buildSettingImageOption(
                               'FAQ',
                               'assets/shield.svg',
-                              onTap: () {},
+                              onTap: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => FAQScreen(),
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),
@@ -172,8 +215,12 @@ class ProfileScreen extends StatelessWidget {
                             height: 48,
                             width: MediaQuery.of(context).size.width * 0.9,
                             child: ElevatedButton(
-                              onPressed: () {
-                                AuthService().signOut();
+                              onPressed: () async {
+                                final shouldLogout =
+                                    await showLogoutDialog(context);
+                                if (shouldLogout == true) {
+                                  AuthService().signOut();
+                                }
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primaryBlue,
@@ -212,7 +259,15 @@ class ProfileScreen extends StatelessWidget {
                             height: 48,
                             width: MediaQuery.of(context).size.width * 0.9,
                             child: GestureDetector(
-                              onTap: () {},
+                              onTap: () async {
+                                final shouldDelete =
+                                    await showDeleteDialog(context);
+                                if (shouldDelete == true) {
+                                  if (context.mounted) {
+                                    AuthService().deleteAccount(context);
+                                  }
+                                }
+                              },
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [

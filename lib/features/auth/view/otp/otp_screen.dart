@@ -20,6 +20,8 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   void initState() {
     super.initState();
+    Provider.of<AuthController>(context, listen: false).otpController =
+        TextEditingController();
     try {
       _startTimer();
     } catch (e) {

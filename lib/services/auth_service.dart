@@ -1,7 +1,7 @@
 import 'dart:async';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 class AuthService {
   static final AuthService _instance = AuthService._internal();
@@ -77,20 +77,29 @@ class AuthService {
   Future deleteAccount(BuildContext context) async {
     try {
       final user = FirebaseAuth.instance.currentUser;
+
+      await FirebaseFirestore.instance
+          .collection("owners")
+          .doc(user?.uid)
+          .delete();
+
+      await FirebaseFirestore.instance
+          .collection("restaurants")
+          .doc(user?.uid)
+          .delete();
+
       await user?.delete();
+
       await _auth.signOut();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'requires-recent-login') {
-        Fluttertoast.showToast(
-          msg: "The user must reauthenticate before deleting.",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          timeInSecForIosWeb: 1,
-          backgroundColor: Colors.red,
-          fontSize: 16.0,
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            backgroundColor: Colors.red,
+            content: Text("Need to reauthenticate before deleting."),
+          ),
         );
-
-        _auth.signOut();
+        await _auth.signOut();
       }
     }
   }
