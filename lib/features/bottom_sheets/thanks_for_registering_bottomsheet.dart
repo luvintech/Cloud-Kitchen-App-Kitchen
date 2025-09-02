@@ -12,9 +12,14 @@ class ThanksForRegisteringBottomsheet extends StatelessWidget {
       backgroundColor: Colors.transparent,
       builder: (context) => Stack(
         children: [
-          BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-            child: Container(),
+          InkWell(
+            onTap: () {
+              Navigator.pop(context);
+            },
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+              child: Container(),
+            ),
           ),
           Align(
             alignment: Alignment.bottomCenter,

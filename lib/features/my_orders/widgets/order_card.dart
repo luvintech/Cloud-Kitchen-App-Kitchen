@@ -418,6 +418,8 @@ class OrderCard extends StatelessWidget {
         return Colors.red.shade700;
       case OrderStatus.cancelled:
         return Colors.red.shade700;
+      case OrderStatus.delivered:
+        return Colors.green;
     }
   }
 
@@ -431,6 +433,8 @@ class OrderCard extends StatelessWidget {
         return 'Rejected';
       case OrderStatus.cancelled:
         return 'Cancelled';
+      case OrderStatus.delivered:
+        return 'Delivered';
     }
   }
 }

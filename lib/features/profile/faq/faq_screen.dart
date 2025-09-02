@@ -18,7 +18,7 @@ class FAQScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          "Frequently Asked Questions",
+          "FAQ",
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w500,
@@ -33,16 +33,6 @@ class FAQScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "Got Questions? We've Got Answers!",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primaryBlue,
-                ),
-              ),
-              const SizedBox(height: 20),
-
               // FAQ Items
               _buildFAQItem(
                 "How do I place an order?",

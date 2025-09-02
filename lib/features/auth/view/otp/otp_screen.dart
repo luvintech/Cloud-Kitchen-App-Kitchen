@@ -141,7 +141,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   OtpField(controller: value.otpController),
                   const SizedBox(height: 17),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(left: 2.0),

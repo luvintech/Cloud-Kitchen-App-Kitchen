@@ -51,14 +51,14 @@ class OrderService {
     switch (status) {
       case OrderStatus.waiting:
         return {
-          'status': 'waiting',
+          'status': 'Waiting for approval',
           'approvedTime': null,
           'rejectedTime': null,
           'cancelledTime': null,
         };
       case OrderStatus.accepted:
         return {
-          'status': 'accepted',
+          'status': 'Accepted',
           'approvedTime': DateTime.now(),
           'rejectedTime': null,
           'cancelledTime': null,
@@ -74,17 +74,22 @@ class OrderService {
         };
       case OrderStatus.rejected:
         return {
-          'status': 'rejected',
+          'status': 'Rejected',
           'approvedTime': null,
           'rejectedTime': DateTime.now(),
           'cancelledTime': null,
         };
       case OrderStatus.cancelled:
         return {
-          'status': 'cancelled',
+          'status': 'Cancelled',
           'approvedTime': null,
           'rejectedTime': null,
           'cancelledTime': DateTime.now(),
+        };
+      case OrderStatus.delivered:
+        return {
+          'status': 'Delivered',
+          'deliveredTime': DateTime.now(),
         };
     }
   }
