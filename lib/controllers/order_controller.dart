@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_kitchen_app/constants/app_enums.dart';
 import 'package:cloud_kitchen_app/features/bottom_sheets/accepted_successfully_bottomsheet.dart';
 import 'package:cloud_kitchen_app/features/bottom_sheets/cancelled_successfully_bottomsheet.dart';
+import 'package:cloud_kitchen_app/features/bottom_sheets/delivered_successfully_bottomsheet.dart';
 import 'package:cloud_kitchen_app/features/loader_overlay/loader_overlay.dart';
 import 'package:cloud_kitchen_app/models/order_model.dart';
 import 'package:cloud_kitchen_app/models/user_model.dart';
@@ -114,6 +115,30 @@ class OrderController extends ChangeNotifier {
       Navigator.pop(context);
       Fluttertoast.showToast(
         msg: "Failed to cancel order",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        timeInSecForIosWeb: 1,
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+        fontSize: 16,
+      );
+    }
+  }
+
+  Future<void> deliverOrder(BuildContext context, String orderId) async {
+    LoaderOverlay.show();
+    final bool isSuccess = await OrderService()
+        .updateOrderStatus(orderId: orderId, status: OrderStatus.delivered);
+
+    if (isSuccess) {
+      LoaderOverlay.hide();
+      Navigator.pop(context);
+      DeliveredSuccessfullyBottomsheet.show(context);
+    } else {
+      LoaderOverlay.hide();
+      Navigator.pop(context);
+      Fluttertoast.showToast(
+        msg: "Failed to change order status",
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: 1,

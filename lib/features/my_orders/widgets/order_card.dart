@@ -6,6 +6,7 @@ import 'package:cloud_kitchen_app/constants/app_strings.dart';
 import 'package:cloud_kitchen_app/controllers/order_controller.dart';
 import 'package:cloud_kitchen_app/features/bottom_sheets/accept_order_bottomsheet.dart';
 import 'package:cloud_kitchen_app/features/bottom_sheets/cancel_order_bottomsheet.dart';
+import 'package:cloud_kitchen_app/features/bottom_sheets/deliver_order_bottomsheet.dart';
 import 'package:cloud_kitchen_app/features/my_orders/widgets/food_tile.dart';
 import 'package:cloud_kitchen_app/models/order_model.dart';
 import 'package:flutter/material.dart';
@@ -308,6 +309,35 @@ class OrderCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
+                if (parseOrderStatus(order.status) == OrderStatus.accepted)
+                  ElevatedButton(
+                    onPressed: () {
+                      DeliverOrderBottomsheet.show(context, order.docId!);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.all(0),
+                      backgroundColor: Color(0xff12B76A),
+                      shadowColor: Colors.transparent,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.check, color: Colors.white),
+                        const SizedBox(width: 5),
+                        Text(
+                          "Mark as Delivered",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 if (parseOrderStatus(order.status) == OrderStatus.waiting)
                   Row(
                     children: [
