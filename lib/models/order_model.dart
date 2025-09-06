@@ -58,9 +58,6 @@ class OrderModel {
   String? orderId;
   String userId;
   String restaurantId;
-  String restaurantName;
-  String restaurantPhoneNumber;
-  String restaurantMapUrl;
   String status;
   DateTime orderDate;
   int orderTimestamp;
@@ -76,17 +73,13 @@ class OrderModel {
   DateTime? cancelledTime;
   DateTime? rejectedTime;
   DateTime? deliveredTime;
-  num? rating;
-  int? reviewCount;
+  double? userRating;
 
   OrderModel(
       {this.docId,
       this.orderId,
       required this.userId,
       required this.restaurantId,
-      required this.restaurantName,
-      required this.restaurantPhoneNumber,
-      required this.restaurantMapUrl,
       required this.status,
       required this.orderDate,
       required this.orderTimestamp,
@@ -102,8 +95,7 @@ class OrderModel {
       this.cancelledTime,
       this.rejectedTime,
       this.deliveredTime,
-      this.rating,
-      this.reviewCount});
+      this.userRating});
 
   factory OrderModel.fromMap(Map<String, dynamic> map) {
     return OrderModel(
@@ -111,9 +103,6 @@ class OrderModel {
         orderId: map['orderId'] ?? '',
         userId: map['userId'] ?? '',
         restaurantId: map['restaurantId'] ?? '',
-        restaurantName: map['restaurantName'] ?? '',
-        restaurantPhoneNumber: map['restaurantPhoneNumber'] ?? '',
-        restaurantMapUrl: map['restaurantMapUrl'] ?? '',
         status: map['status'] ?? '',
         orderDate: (map['orderDate'] is Timestamp)
             ? (map['orderDate'] as Timestamp).toDate()
@@ -157,8 +146,7 @@ class OrderModel {
                 ? (map['deliveredTime'] as Timestamp).toDate()
                 : map['deliveredTime']
             : null,
-        reviewCount: map['reviewCount'],
-        rating: map['rating']);
+        userRating: map['userRating']?.toDouble());
   }
 
   Map<String, dynamic> toMap() {
@@ -167,9 +155,6 @@ class OrderModel {
       'orderId': orderId,
       'userId': userId,
       'restaurantId': restaurantId,
-      'restaurantName': restaurantName,
-      'restaurantPhoneNumber': restaurantPhoneNumber,
-      'restaurantMapUrl': restaurantMapUrl,
       'status': status,
       'orderDate': Timestamp.fromDate(orderDate),
       'orderTimestamp': orderTimestamp,
@@ -194,8 +179,7 @@ class OrderModel {
           rejectedTime != null ? Timestamp.fromDate(rejectedTime!) : null,
       'deliveredTime':
           deliveredTime != null ? Timestamp.fromDate(deliveredTime!) : null,
-      'rating': rating,
-      'reviewCount': reviewCount
+      'userRating': userRating,
     };
   }
 
@@ -212,9 +196,6 @@ class OrderModel {
       String? orderId,
       String? userId,
       String? restaurantId,
-      String? restaurantName,
-      String? restaurantPhoneNumber,
-      String? restaurantMapUrl,
       String? status,
       DateTime? orderDate,
       int? orderTimestamp,
@@ -230,17 +211,12 @@ class OrderModel {
       DateTime? cancelledTime,
       DateTime? rejectedTime,
       DateTime? deliveredTime,
-      num? rating,
-      int? reviewCount}) {
+      double? userRating}) {
     return OrderModel(
         docId: docId ?? this.docId,
         orderId: orderId ?? this.orderId,
         userId: userId ?? this.userId,
         restaurantId: restaurantId ?? this.restaurantId,
-        restaurantName: restaurantName ?? this.restaurantName,
-        restaurantPhoneNumber:
-            restaurantPhoneNumber ?? this.restaurantPhoneNumber,
-        restaurantMapUrl: restaurantMapUrl ?? this.restaurantMapUrl,
         status: status ?? this.status,
         orderDate: orderDate ?? this.orderDate,
         orderTimestamp: orderTimestamp ?? this.orderTimestamp,
@@ -256,7 +232,22 @@ class OrderModel {
         cancelledTime: cancelledTime ?? this.cancelledTime,
         rejectedTime: rejectedTime ?? this.rejectedTime,
         deliveredTime: deliveredTime ?? this.deliveredTime,
-        reviewCount: reviewCount ?? this.reviewCount,
-        rating: rating ?? this.rating);
+        userRating: userRating ?? this.userRating);
+  }
+
+  bool canBeCancelled() {
+    if (status != 'Waiting for approval') {
+      return false;
+    }
+
+    final now = DateTime.now();
+    final fiveMinutesAfterCreation = createdAt.add(Duration(minutes: 5));
+
+    return now.isBefore(fiveMinutesAfterCreation);
+  }
+
+  bool canBeRated() {
+    // Can only rate if delivered and not already rated
+    return status == 'Delivered' && userRating == null;
   }
 }
