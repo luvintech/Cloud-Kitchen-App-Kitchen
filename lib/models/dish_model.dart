@@ -4,6 +4,7 @@ class DishModel {
   String dishName;
   String dishPrice;
   bool dishInStock;
+  String? foodPreference;
   String? dishPhotoRef;
   String? dishPhotoURL;
   String? docID;
@@ -15,6 +16,7 @@ class DishModel {
     required this.dishName,
     required this.dishPrice,
     required this.dishInStock,
+    this.foodPreference,
     this.dishPhotoRef,
     this.dishPhotoURL,
     this.docID,
@@ -28,6 +30,7 @@ class DishModel {
       dishName: map['dishName'] ?? '',
       dishPrice: map['dishPrice'] ?? '',
       dishInStock: map['dishInStock'] ?? false,
+      foodPreference: map['foodPreference'],
       dishPhotoRef: map['dishPhotoRef'] ?? '',
       dishPhotoURL: map['dishPhotoURL'] ?? '',
       docID: map['docID'] ?? '',
@@ -46,6 +49,7 @@ class DishModel {
       'dishName': dishName,
       'dishPrice': dishPrice,
       'dishInStock': dishInStock,
+      'foodPreference': foodPreference,
       'dishPhotoRef': dishPhotoRef,
       'dishPhotoURL': dishPhotoURL,
       'docID': docID,
@@ -59,6 +63,7 @@ class DishModel {
     String? dishName,
     String? dishPrice,
     bool? dishInStock,
+    String? foodPreference,
     String? dishPhotoRef,
     String? dishPhotoURL,
     String? docID,
@@ -70,6 +75,7 @@ class DishModel {
       dishName: dishName ?? this.dishName,
       dishPrice: dishPrice ?? this.dishPrice,
       dishInStock: dishInStock ?? this.dishInStock,
+      foodPreference: foodPreference ?? this.foodPreference,
       dishPhotoRef: dishPhotoRef ?? this.dishPhotoRef,
       dishPhotoURL: dishPhotoURL ?? this.dishPhotoURL,
       docID: docID ?? this.docID,

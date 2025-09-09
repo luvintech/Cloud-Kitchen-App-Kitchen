@@ -40,6 +40,11 @@ class OwnerInfoService {
     return _firestore.collection('owners').doc(user!.uid).snapshots();
   }
 
+  Stream<DocumentSnapshot<Map<String, dynamic>>> getRestaurantInfoStream() {
+    final user = AuthService().getcurrentuser();
+    return _firestore.collection('restaurants').doc(user!.uid).snapshots();
+  }
+
   Future<String?> generateID() async {
     try {
       var tnxIDRef = _firestore.collection('app_data').doc('counters');

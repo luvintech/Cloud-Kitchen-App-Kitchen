@@ -1,5 +1,6 @@
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
 import 'package:cloud_kitchen_app/controllers/inventory_controller.dart';
+import 'package:cloud_kitchen_app/controllers/profile_controller.dart';
 import 'package:cloud_kitchen_app/features/bottom_sheets/product_bottomsheet.dart';
 import 'package:cloud_kitchen_app/models/dish_model.dart';
 import 'package:cloud_kitchen_app/widgets/shimmer_loading.dart';
@@ -91,6 +92,33 @@ class FoodDetailsCard extends StatelessWidget {
                           color: Color(0xff1D2939),
                         ),
                       ),
+                      if (dish.foodPreference != null &&
+                          Provider.of<ProfileController>(context, listen: false)
+                                  .restaurantInfo
+                                  ?.foodPreference ==
+                              'Both')
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.circle,
+                              size: 12,
+                              color: dish.foodPreference == 'Veg'
+                                  ? AppColors.vegGreen
+                                  : AppColors.nonvegRed,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              dish.foodPreference!,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: dish.foodPreference == 'Veg'
+                                    ? AppColors.vegGreen
+                                    : AppColors.nonvegRed,
+                              ),
+                            ),
+                          ],
+                        ),
                     ],
                   ),
                 ),

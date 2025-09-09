@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_kitchen_app/controllers/profile_controller.dart';
 import 'package:cloud_kitchen_app/features/bottom_sheets/added_successfully_bottomsheet.dart';
 import 'package:cloud_kitchen_app/features/loader_overlay/loader_overlay.dart';
 import 'package:cloud_kitchen_app/models/dish_model.dart';
@@ -11,6 +12,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 class InventoryController extends ChangeNotifier {
   StreamSubscription? inventorySubscription;
@@ -82,6 +84,12 @@ class InventoryController extends ChangeNotifier {
   final TextEditingController dishNameController = TextEditingController();
   final TextEditingController dishPriceController = TextEditingController();
 
+  String? foodpreference;
+  void setFoodPreference(String? value) {
+    foodpreference = value;
+    notifyListeners();
+  }
+
   InventoryController() {
     getTotalCount();
     listenDishes();
@@ -94,12 +102,13 @@ class InventoryController extends ChangeNotifier {
   }
 
   Future<void> addDish(BuildContext context) async {
-    if (!isValid()) return;
+    if (!isValid(context)) return;
     LoaderOverlay.show();
     DishModel dish = DishModel(
       dishName: dishNameController.text.trim(),
       dishPrice: dishPriceController.text.trim(),
       dishInStock: true,
+      foodPreference: foodpreference,
       createdOn: DateTime.now(),
       lastUpdatedOn: DateTime.now(),
     );
@@ -150,7 +159,7 @@ class InventoryController extends ChangeNotifier {
   }
 
   Future<void> updateDish(BuildContext context, DishModel dish) async {
-    if (!isValid()) return;
+    if (!isValid(context)) return;
     LoaderOverlay.show();
 
     try {
@@ -159,6 +168,7 @@ class InventoryController extends ChangeNotifier {
         dishName: dishNameController.text.trim(),
         dishPrice: dishPriceController.text.trim(),
         dishInStock: dish.dishInStock,
+        foodPreference: foodpreference,
         dishPhotoURL: dish.dishPhotoURL,
         dishPhotoRef: dish.dishPhotoRef,
         createdOn: dish.createdOn,
@@ -222,12 +232,20 @@ class InventoryController extends ChangeNotifier {
     await InventoryService().updateStockStatus(docID, inStock);
   }
 
-  bool isValid() {
+  bool isValid(BuildContext context) {
     if (dishNameController.text.isEmpty) {
       return false;
     }
     if (dishPriceController.text.isEmpty) {
       return false;
+    }
+    if (Provider.of<ProfileController>(context, listen: false)
+            .restaurantInfo
+            ?.foodPreference ==
+        'Both') {
+      if (foodpreference == null || foodpreference!.isEmpty) {
+        return false;
+      }
     }
     if (imageFile == null && (imageUrl == null || imageUrl!.isEmpty)) {
       return false;
@@ -238,6 +256,7 @@ class InventoryController extends ChangeNotifier {
   void loadData(DishModel dish) {
     dishNameController.text = dish.dishName;
     dishPriceController.text = dish.dishPrice;
+    foodpreference = dish.foodPreference;
     imageUrl = dish.dishPhotoURL;
     notifyListeners();
   }
@@ -245,6 +264,7 @@ class InventoryController extends ChangeNotifier {
   void clearFeilds() {
     dishNameController.clear();
     dishPriceController.clear();
+    foodpreference = null;
     imageFile = null;
     imageUrl = null;
     notifyListeners();

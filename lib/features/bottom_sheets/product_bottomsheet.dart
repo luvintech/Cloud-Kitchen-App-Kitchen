@@ -1,6 +1,8 @@
 import 'dart:ui';
 import 'package:cloud_kitchen_app/constants/app_colors.dart';
 import 'package:cloud_kitchen_app/controllers/inventory_controller.dart';
+import 'package:cloud_kitchen_app/controllers/profile_controller.dart';
+import 'package:cloud_kitchen_app/features/my_inventory/widgets/food_radios.dart';
 import 'package:cloud_kitchen_app/features/restaurant_registration/widgets/image_upload_widget.dart';
 import 'package:cloud_kitchen_app/models/dish_model.dart';
 import 'package:cloud_kitchen_app/widgets/textfeild.dart';
@@ -111,6 +113,21 @@ class ProductBottomsheet extends StatelessWidget {
                 isNumeric: true,
                 isRequired: true,
               ),
+              if (Provider.of<ProfileController>(context)
+                      .restaurantInfo
+                      ?.foodPreference ==
+                  'Both')
+                const SizedBox(height: 20),
+              if (Provider.of<ProfileController>(context)
+                      .restaurantInfo
+                      ?.foodPreference ==
+                  'Both')
+                FoodRadios(
+                  foodPreference: value.foodpreference,
+                  onChange: (foodPref) {
+                    value.setFoodPreference(foodPref);
+                  },
+                ),
               const SizedBox(height: 20),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 17),
@@ -159,13 +176,13 @@ class ProductBottomsheet extends StatelessWidget {
                         height: 40,
                         width: 150,
                         decoration: BoxDecoration(
-                          color: value.isValid()
+                          color: value.isValid(context)
                               ? AppColors.primaryBlue
                               : Color(0xFFE0DEE1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: ElevatedButton(
-                          onPressed: value.isValid()
+                          onPressed: value.isValid(context)
                               ? isEdit
                                   ? () {
                                       value.updateDish(context, dish!);
@@ -186,7 +203,7 @@ class ProductBottomsheet extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(Icons.check,
-                                  color: value.isValid()
+                                  color: value.isValid(context)
                                       ? Colors.white
                                       : Colors.black),
                               const SizedBox(width: 5),
@@ -195,7 +212,7 @@ class ProductBottomsheet extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
-                                  color: value.isValid()
+                                  color: value.isValid(context)
                                       ? Colors.white
                                       : Colors.black,
                                 ),
