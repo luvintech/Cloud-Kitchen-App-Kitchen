@@ -101,17 +101,17 @@ class FoodDetailsCard extends StatelessWidget {
                           children: [
                             Icon(
                               Icons.circle,
-                              size: 12,
+                              size: 17,
                               color: dish.foodPreference == 'Veg'
                                   ? AppColors.vegGreen
                                   : AppColors.nonvegRed,
                             ),
-                            const SizedBox(width: 6),
+                            const SizedBox(width: 5),
                             Text(
                               dish.foodPreference!,
                               style: TextStyle(
                                 fontSize: 12,
-                                fontWeight: FontWeight.w500,
+                                fontWeight: FontWeight.w600,
                                 color: dish.foodPreference == 'Veg'
                                     ? AppColors.vegGreen
                                     : AppColors.nonvegRed,
